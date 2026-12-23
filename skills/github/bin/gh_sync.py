@@ -26,6 +26,7 @@ SYNC_DIRS = [
     (os.path.join(HOME, "workspace", "pi-ssh"), "automation/pi-ssh"),
     (os.path.join(HOME, "workspace", "etsy-automation"), "automation/etsy-automation"),
     (os.path.join(HOME, "workspace", "pinterest-automation"), "automation/pinterest-automation"),
+    (os.path.join(HOME, "workspace", "wallpaper-factory"), "wallpaper-factory"),
 ]
 
 # (local_file, repo_path) — individual files to sync
