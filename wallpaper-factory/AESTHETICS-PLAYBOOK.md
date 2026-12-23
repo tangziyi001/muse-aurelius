@@ -50,3 +50,10 @@ description: 生图审美 playbook，源自 2026-12-22 小红书壁纸一手实�
 - 禁止把竖版壁纸裁成方形拼图（2x2 grid 被用户批评毫无吸引力）。
 - 10 槽位用满：封面最强一张整图竖版（4:5 画布+模糊延伸背景，方形裁切安全区内主体/文字完整）→ 锁屏实机效果图（手机框+时钟 UI，干净高级）→ 逐张整图竖版 → 交付说明图（10 designs/lockscreen+homescreen/4K）。
 - 脚本：~/workspace/instagram-setup/wallpaper-art/listing-images/build_listing_images.py
+
+## 禅意视频动态格式 v2（2026-12-23，用户批评纯静态后推倒重做）
+- 静态慢推近退役（已发布且有信号的样本保留不动）。新格式 15 秒/24fps，渲染器 ~/workspace/instagram-setup/wallpaper-art/make_dynamic_reel.py（+test_make_dynamic_reel.py）。
+- 结构：0-3s 钩子（快速 ease-out 推近 1.03→1.45 + 大字衬线短句逐字浮现 + 暖光扫过）→ 切主体特写（zoom~1.7 缓漂 + 前景/背景视差反向微移）→ 切留白区慢摇（小字短句）→ 切全图收尾（Comment "calm" 浮现）。切点自动吸附音乐 onset（目标 3/7/11s ±0.7s）。
+- 参数沿用黑边防绿线：内裁 4px、内容 1064x1904 pad 到 1080x1920、bt709/tv。音乐从静态版提取同曲（credit 不变）或免版税曲库，淡入淡出烘入。
+- 素材用无字版（homescreen）避免烘焙文字与叠字重影；文字类设计不叠英文短句。视差位移 ≤2px、特写 ≤1.7 倍，防重影和糊（盲测质感扣分项）。
+- 盲测（2026-12-23，三评委随机顺序）：动态 vs 静态 preference 5/6（Z1 组 3/3、l23 组 2/3）；钩子/节奏/想看完大幅胜，质感输给静态（重影/特写糊），已按上条修正后批量。
