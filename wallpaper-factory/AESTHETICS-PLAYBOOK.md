@@ -45,3 +45,8 @@ description: 生图审美 playbook，源自 2026-12-22 小红书壁纸一手实�
 ## Etsy 包单一主题铁律（2026-12-23 用户亲令）
 - Etsy 包必须单一主题，禁止混品类（动物+文字+风景混装被用户当场批评并下架 4646643250）。
 - 冠军池按品类分池（zen/animals/landscape/text，~/workspace/instagram-setup/wallpaper-art/champion-pools/），成包只从同池取，攒满 10 张上市；不够不上市。
+
+## Etsy listing 图铁律（2026-12-23 用户亲令）
+- 禁止把竖版壁纸裁成方形拼图（2x2 grid 被用户批评毫无吸引力）。
+- 10 槽位用满：封面最强一张整图竖版（4:5 画布+模糊延伸背景，方形裁切安全区内主体/文字完整）→ 锁屏实机效果图（手机框+时钟 UI，干净高级）→ 逐张整图竖版 → 交付说明图（10 designs/lockscreen+homescreen/4K）。
+- 脚本：~/workspace/instagram-setup/wallpaper-art/listing-images/build_listing_images.py
