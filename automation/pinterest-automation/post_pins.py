@@ -29,17 +29,67 @@ DEFAULT_BOARD = "ZenPixelWalls | Phone Wallpapers"
 def log(msg):
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {msg}"
     print(line)
+    os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
     with open(LOG_FILE, "a") as f:
         f.write(line + "\n")
 
 
-def main():
+def load_queue(path):
+    with open(path, encoding="utf-8") as f:
+        queue = json.load(f)
+    if not isinstance(queue, list):
+        raise ValueError("pin queue must be a JSON list")
+    seen = set()
+    for item in queue:
+        required = {"listing_key", "listing_id", "image_path", "title",
+                    "description", "link"}
+        missing = required - set(item)
+        if missing:
+            raise ValueError(f"queue item missing {sorted(missing)}: {item}")
+        if item["listing_key"] in seen:
+            raise ValueError(f"duplicate listing_key: {item['listing_key']}")
+        seen.add(item["listing_key"])
+        if item.get("asset_status") not in (None, "in_listing"):
+            raise ValueError(
+                f"queue item is not in a live listing: {item['listing_key']}")
+        if not os.path.isfile(item["image_path"]):
+            raise FileNotFoundError(item["image_path"])
+        if len(item["title"]) > 100 or len(item["description"]) > 500:
+            raise ValueError(f"title/description too long: {item['listing_key']}")
+    return queue
+
+
+def select_todo(queue, posted, count):
+    if count < 0:
+        raise ValueError("count must be >= 0")
+    return [q for q in queue if q["listing_key"] not in posted][:count]
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--count", type=int, default=3)
     ap.add_argument("--queue", default=DEFAULT_QUEUE)
     ap.add_argument("--board", default=DEFAULT_BOARD)
     ap.add_argument("--dry-run", action="store_true")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+
+    try:
+        queue = load_queue(a.queue)
+    except Exception as e:
+        log(f"QUEUE ERROR: {e}")
+        return 2
+    posted = json.load(open(POSTED_FILE)) if os.path.exists(POSTED_FILE) else {}
+    todo = select_todo(queue, posted, a.count)
+
+    # Dry-run is deliberately available before the credential/Standard gates:
+    # it performs no network call and is the safe way to audit the queue while
+    # developer access is still blocked.
+    if a.dry_run:
+        if not todo:
+            log("DRY-RUN: nothing new to post (queue exhausted)")
+        for q in todo:
+            log(f"DRY-RUN would post {q['listing_key']} -> {q['link']}")
+        return 0
 
     if config.load_tokens() is None:
         log("GATE: no tokens yet (one-time OAuth pending) -> quiet exit")
@@ -48,9 +98,6 @@ def main():
         log("GATE: Standard access not approved yet (Trial pins are sandbox-invisible) -> quiet exit")
         return 0
 
-    queue = json.load(open(a.queue))
-    posted = json.load(open(POSTED_FILE)) if os.path.exists(POSTED_FILE) else {}
-    todo = [q for q in queue if q["listing_key"] not in posted][: a.count]
     if not todo:
         log("nothing new to post (queue exhausted)")
         return 0
@@ -61,9 +108,6 @@ def main():
     log(f"board: {board.get('name')} id={board_id}")
 
     for q in todo:
-        if a.dry_run:
-            log(f"DRY-RUN would post {q['listing_key']} -> {q['link']}")
-            continue
         try:
             pin = client.create_pin(
                 board_id=board_id, image_path=q["image_path"],
@@ -71,10 +115,13 @@ def main():
                 link=q["link"], alt_text=q.get("alt_text", ""),
             )
             posted[q["listing_key"]] = {
-                "pin_id": pin.get("id"), "posted_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "pin_id": pin.get("id"),
+                "posted_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                "listing_id": q["listing_id"],
                 "link": q["link"],
             }
-            json.dump(posted, open(POSTED_FILE, "w"), indent=1)
+            with open(POSTED_FILE, "w") as f:
+                json.dump(posted, f, indent=1)
             log(f"POSTED {q['listing_key']} pin_id={pin.get('id')}")
             time.sleep(5)  # gentle pacing; Standard limit is 100/min
         except PinterestError as e:
