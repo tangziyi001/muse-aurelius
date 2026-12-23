@@ -26,12 +26,29 @@ def load_env():
     return env
 
 
-def save_env(env):
+def _write_private_file(path, writer):
+    """Write a credential file with 0600 permissions from creation onward."""
     _ensure_dir()
-    with open(ENV_FILE, "w") as f:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "w") as f:
+            writer(f)
+    except Exception:
+        # Do not leave a partially written credential file behind.
+        try:
+            os.unlink(path)
+        except FileNotFoundError:
+            pass
+        raise
+    os.chmod(path, 0o600)
+
+
+def save_env(env):
+    def _write(f):
         for k, v in env.items():
             f.write(f"{k}={v}\n")
-    os.chmod(ENV_FILE, 0o600)
+
+    _write_private_file(ENV_FILE, _write)
 
 
 def load_tokens():
@@ -42,10 +59,10 @@ def load_tokens():
 
 
 def save_tokens(tokens):
-    _ensure_dir()
-    with open(TOKENS_FILE, "w") as f:
+    def _write(f):
         json.dump(tokens, f, indent=1)
-    os.chmod(TOKENS_FILE, 0o600)
+
+    _write_private_file(TOKENS_FILE, _write)
 
 
 def is_standard_approved():
