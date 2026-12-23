@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Build Pinterest queues from live Etsy packs and the champion pools.
+
+The posting queue contains only images that are actually included in a live
+Etsy pack. Champion-pool images are written to a separate HOLD queue because,
+as of the 2026-12-23 Etsy snapshot, they are not contents of the linked live
+packs; posting them as product pins would send buyers to a pack that does not
+contain the pictured design.
+
+Listing URLs are never synthesized from listing IDs. They are read from the
+Etsy API ``url`` field stored in the daily stats snapshots.
+"""
+import argparse
+import glob
+import json
+import os
+import re
+from urllib.parse import urlparse
+
+WORKSPACE = os.path.expanduser("~/workspace")
+DEFAULT_STATS_DIR = os.path.join(
+    WORKSPACE, "goals/etsy-zenpixelwalls-30/hidden_files/stats")
+DEFAULT_ART_ROOT = os.path.join(WORKSPACE, "instagram-setup/wallpaper-art")
+DEFAULT_PROMO_DIR = os.path.join(WORKSPACE, "pinterest-promo")
+
+PACKS = {
+    "L23": {
+        "listing_id": 4646256549,
+        "directory": "l23-zen-minimal",
+        "file_prefix": "zen-minimal_L23_phone_1170x2532_",
+        "pack_title": "Let Go | Zen Minimal Lockscreen Wallpapers",
+        "designs": [
+            "Let Go", "Be Still", "Breathe", "Less, But Better", "Soft Heart",
+            "This Too Shall Pass", "Quiet Mind", "Slow Down", "Enough",
+            "Begin Again",
+        ],
+        "description": (
+            "A quiet lock-screen design from the Zen Minimal pack: one small "
+            "motif, one short phrase and generous negative space. The 10-design "
+            "digital pack includes matching lock-screen and clean home-screen "
+            "versions in 4K. Instant download on Etsy. #zenwallpaper "
+            "#minimalwallpaper #lockscreen #calmaesthetic"
+        ),
+    },
+    "L24": {
+        "listing_id": 4646633781,
+        "directory": "l24-zen-animals",
+        "file_prefix": "zen-animals_L24_phone_1170x2532_",
+        "pack_title": "Zen Animal Wallpapers | Cute Minimal Lockscreen Pack",
+        "designs": [
+            "Meditating Cat", "White Rabbit and Moon", "Sleeping Fox",
+            "Red Panda on a Branch", "Lone Penguin", "Fawn in Morning Mist",
+            "Hedgehog", "Floating Otter", "Owl in Warm Darkness", "Seal Pup",
+        ],
+        "description": (
+            "A small animal, a quiet phrase and a lot of empty sky. This design "
+            "is from the 10-piece Zen Animal digital wallpaper pack, with "
+            "matching lock-screen and clean home-screen versions in 4K. "
+            "Instant download on Etsy. #animalwallpaper #cutewallpaper "
+            "#zenwallpaper #lockscreen"
+        ),
+    },
+    "L25": {
+        "listing_id": 4646611784,
+        "directory": "l25-zen-landscapes",
+        "file_prefix": "zen-landscapes_L25_phone_1170x2532_",
+        "pack_title": "Zen Landscape Wallpapers | Mountain Lockscreen Pack",
+        "designs": [
+            "Snow Mountain Sunrise", "Sea-of-Clouds Ridges",
+            "Coastal Cliff Sunset", "Desert Milky Way", "Misty Pine Forest",
+            "Glacier Lake", "Canyon River", "Autumn Lake", "Aurora Snowfield",
+            "Lone Peak Above Clouds",
+        ],
+        "description": (
+            "A quiet, low-saturation landscape with clean space for the clock. "
+            "This design is from the 10-piece Zen Landscape digital wallpaper "
+            "pack, with matching lock-screen and clean home-screen versions "
+            "in 4K. Instant download on Etsy. #landscapewallpaper "
+            "#naturewallpaper #zenwallpaper #lockscreen"
+        ),
+    },
+}
+
+CHAMPION_TARGETS = {
+    "zen": "L23",
+    "text": "L23",
+    "animals": "L24",
+    "illustration-animals": "L24",
+    "landscape": "L25",
+}
+
+REQUIRED_FIELDS = {
+    "listing_key", "listing_id", "image_path", "title", "description",
+    "link", "alt_text",
+}
+
+
+def extract_listing_urls(stats_dir, listing_ids):
+    """Return the latest Etsy API URL for each requested listing ID."""
+    wanted = {int(x) for x in listing_ids}
+    found = {}
+    paths = sorted(glob.glob(os.path.join(stats_dir, "etsy_*.jsonl")))
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if record.get("type") != "snapshot":
+                    continue
+                for listing in record.get("listings", []):
+                    lid = listing.get("listing_id")
+                    if lid in wanted and listing.get("url"):
+                        found[int(lid)] = listing["url"]
+    missing = wanted - set(found)
+    if missing:
+        raise ValueError(f"No Etsy API URL found for listing IDs: {sorted(missing)}")
+    for lid, url in found.items():
+        validate_listing_url(lid, url)
+    return found
+
+
+def validate_listing_url(listing_id, url):
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "www.etsy.com":
+        raise ValueError(f"Unexpected Etsy URL host for {listing_id}: {url}")
+    if not parsed.path.startswith(f"/listing/{listing_id}/"):
+        raise ValueError(f"Etsy URL does not match listing {listing_id}: {url}")
+    return True
+
+
+def _clean_title(text):
+    return re.sub(r"\s+", " ", text).strip()[:100]
+
+
+def collect_pack_items(art_root, urls):
+    items = []
+    for key, cfg in PACKS.items():
+        root = os.path.join(art_root, cfg["directory"])
+        for idx, design in enumerate(cfg["designs"], start=1):
+            image_path = os.path.join(root, f"{cfg['file_prefix']}{idx:02d}.jpg")
+            title = _clean_title(f"{design} Phone Wallpaper | {cfg['pack_title']}")
+            items.append({
+                "listing_key": f"{key}-{idx:02d}",
+                "listing_id": cfg["listing_id"],
+                "image_path": image_path,
+                "title": title,
+                "description": cfg["description"][:500],
+                "link": urls[cfg["listing_id"]],
+                "alt_text": f"{design} design from {cfg['pack_title']}"[:500],
+                "asset_status": "in_listing",
+                "source_pack": key,
+            })
+    return items
+
+
+def humanize_image_name(path):
+    name = os.path.splitext(os.path.basename(path))[0]
+    name = re.sub(r"^(champions|prov)_(r\d+|L26)(_lockscreen_2340x5064)?_", "", name)
+    name = re.sub(r"^\d+[-_]", "", name)
+    words = [w for w in re.split(r"[-_]+", name) if w]
+    return " ".join(w.capitalize() for w in words) or "Zen Wallpaper"
+
+
+def collect_champion_items(art_root, urls):
+    items = []
+    pool_root = os.path.join(art_root, "champion-pools")
+    for category, pack_key in CHAMPION_TARGETS.items():
+        cfg = PACKS[pack_key]
+        category_dir = os.path.join(pool_root, category)
+        for image_path in sorted(glob.glob(os.path.join(category_dir, "*.jpg"))):
+            design = humanize_image_name(image_path)
+            key_source = f"{category}-{os.path.splitext(os.path.basename(image_path))[0]}"
+            listing_key = "CHAMP-" + re.sub(r"[^A-Za-z0-9]+", "-", key_source).strip("-")
+            items.append({
+                "listing_key": listing_key,
+                "listing_id": cfg["listing_id"],
+                "image_path": image_path,
+                "title": _clean_title(
+                    f"{design} Phone Wallpaper | ZenPixelWalls Champion Pool"),
+                "description": (
+                    "Champion-pool preview from ZenPixelWalls. This image is "
+                    "not yet a contents item in the linked live Etsy pack, so "
+                    "this queue is staged on HOLD and must not be posted until "
+                    "the image is added to a live listing. #zenwallpaper "
+                    "#phonewallpaper"
+                )[:500],
+                "link": urls[cfg["listing_id"]],
+                "alt_text": f"{design} champion-pool phone wallpaper preview"[:500],
+                "asset_status": "champion_pool_unlisted",
+                "source_pack": pack_key,
+                "hold_reason": (
+                    "Image is not currently included in the linked live Etsy "
+                    "pack; add it to a live listing before posting."
+                ),
+            })
+    return items
+
+
+def validate_queue(items, *, require_files=True):
+    seen = set()
+    for item in items:
+        missing = REQUIRED_FIELDS - set(item)
+        if missing:
+            raise ValueError(f"Queue item missing fields {sorted(missing)}: {item}")
+        key = item["listing_key"]
+        if key in seen:
+            raise ValueError(f"Duplicate listing_key: {key}")
+        seen.add(key)
+        if len(item["title"]) > 100:
+            raise ValueError(f"Title too long: {key}")
+        if len(item["description"]) > 500:
+            raise ValueError(f"Description too long: {key}")
+        if len(item["alt_text"]) > 500:
+            raise ValueError(f"Alt text too long: {key}")
+        validate_listing_url(item["listing_id"], item["link"])
+        if require_files and not os.path.isfile(item["image_path"]):
+            raise FileNotFoundError(f"Queue image does not exist: {item['image_path']}")
+        if require_files and not item["image_path"].lower().endswith((".jpg", ".jpeg", ".png")):
+            raise ValueError(f"Unsupported queue image type: {item['image_path']}")
+    return True
+
+
+def _write_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def build_queues(stats_dir=DEFAULT_STATS_DIR, art_root=DEFAULT_ART_ROOT,
+                 promo_dir=DEFAULT_PROMO_DIR):
+    urls = extract_listing_urls(
+        stats_dir, [cfg["listing_id"] for cfg in PACKS.values()])
+    posting = collect_pack_items(art_root, urls)
+    champions = collect_champion_items(art_root, urls)
+    validate_queue(posting)
+    validate_queue(champions)
+    posting_path = os.path.join(promo_dir, "pin_queue_batch1.json")
+    champions_path = os.path.join(promo_dir, "pin_queue_champions_hold.json")
+    _write_json(posting_path, posting)
+    _write_json(champions_path, champions)
+    return {
+        "posting_queue": posting_path,
+        "posting_count": len(posting),
+        "champions_queue": champions_path,
+        "champions_count": len(champions),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--stats-dir", default=DEFAULT_STATS_DIR)
+    parser.add_argument("--art-root", default=DEFAULT_ART_ROOT)
+    parser.add_argument("--promo-dir", default=DEFAULT_PROMO_DIR)
+    args = parser.parse_args()
+    result = build_queues(args.stats_dir, args.art_root, args.promo_dir)
+    print(json.dumps(result, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
