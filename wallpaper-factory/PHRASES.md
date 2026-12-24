@@ -20,3 +20,24 @@ stay soft. / move gently. / rest here. / nothing to prove. / the light returns. 
 ## 使用记录（每包回填，防重复）
 - l23–l31：库 A 整套（9 个包共用，用户 2026-12-24 指出「都是那几个」）。
 - l32 起：每包在此登记实际用句。
+
+## 库 D：佛经极短句（中英双语）— 2026-12-24 16:03 用户亲令，现行唯一文字来源
+- 规则：自下一包起，壁纸上的字一律用库 D 的中英对句——中文佛经原文极短句为主字，英文译句小字副行；库 A/B/C 英文短句停止用于新包（已上架包不回改）。每包抽 10 对不与上包整套重复，用后回填。
+- 格式：中文 2–6 字为主，英文对应短译全小写；忌长句、忌鸡汤改写，只用经文原句或公认偈句。
+
+| 中文 | 英文（已出版译本措辞） | 出处 / 译者 |
+|---|---|---|
+| 诸行无常 | all things are impermanent | 《大般涅槃经》；通行译法（Dhammapada 277 同义） |
+| 应无所住 | dwell nowhere | 《金刚经》；Red Pine 译 "a mind that dwells nowhere" 取其短式 |
+| 心无挂碍 | no hindrance in the mind | 《心经》；Conze 译本措辞 |
+| 色即是空 | form is emptiness | 《心经》；Conze 等通行译法 |
+| 不生不灭 | not born, not destroyed | 《心经》；通行译法（Conze: not produced, not destroyed） |
+| 如梦幻泡影 | a dream, a bubble | 《金刚经》偈；Conze 译 "As a dream, an illusion, a bubble, a shadow" 取其短式 |
+| 一花一世界 | a flower, a world | 《华严经》句；通行短译 |
+| 本来无一物 | originally, not a single thing | 六祖慧能偈；通行译法 |
+| 平常心是道 | the ordinary mind is the way | 《传灯录》；通行译法（ordinary mind） |
+| 吃茶去 | go drink tea | 赵州公案；通行译法 |
+| 观自在 | beholding, at ease | 《心经》观自在菩萨名号意译 |
+| 万法唯心 | all things are mind only | 《华严经》；通行译法（mind only） |
+
+注（2026-12-24 16:04 用户问「英文是官方翻译吗」后修订）：佛经无单一「官方」英译；上表英文一律改用已出版译本措辞（Conze / Red Pine / 通行译法），为版式取短式处已在出处列注明，不再用自创译句。
