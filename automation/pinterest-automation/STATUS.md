@@ -222,3 +222,9 @@ Etsy 店铺场景可用：
 6. 自动化跑 Sandbox demo + 录屏；同时托管真实隐私政策页并验证公开 URL。
 7. 用户在 app card 上传录屏并提交 Standard；记录日期。
 8. Pinterest 明确批准后才 touch `standard_approved`，先发 3 条并公开回读 board/Pin/link，再恢复每日 3 条。
+
+## 2026-12-24 新号重建（用户拍板弃旧 app）
+- 新品牌号 @ZenPixelWalls（邮箱 tang.ziyi001@gmail.com，密码 Secure Vault），Business 已转，logo 头像，简介/网站已填；三 board 已建：Zen Minimal / Zen Animal / Zen Landscape Wallpapers。
+- 邮箱已确认（用户提供确认码完成）。
+- 开发者 app 已建：**ZenPixelWalls Pin Poster，App ID 1661085**（原名 auto-poster 被全平台占用）；状态 **Trial access pending**，等 Pinterest 审核邮件。过审后：加 Redirect URI https://localhost:8765/callback、确认 Secret、OAuth 拿 boards/pins 写权限，再发 pin_queue_batch1。
+- 网站 claim 已提交但标记加不到 etsy.com，预计失败，等结果邮件。
