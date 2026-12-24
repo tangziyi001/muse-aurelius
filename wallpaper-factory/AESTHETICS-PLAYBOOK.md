@@ -51,6 +51,10 @@ description: 生图审美 playbook，源自 2026-12-22 小红书壁纸一手实�
 - 10 槽位用满：封面最强一张整图竖版（4:5 画布+模糊延伸背景，方形裁切安全区内主体/文字完整）→ 锁屏实机效果图（手机框+时钟 UI，干净高级）→ 逐张整图竖版 → 交付说明图（10 designs/lockscreen+homescreen/4K）。
 - 脚本：~/workspace/instagram-setup/wallpaper-art/listing-images/build_listing_images.py
 
+## wave17 教训（2026-12-24 实证，永久）
+- **重颗粒在 100% 裁片下是 AI 露馅项**：重胶片颗粒提示 + 额外颗粒处理（maple_grain 强颗粒）叠加，wave17 R1 我方 AI 仅 5.33–6.17、ai_gap 2.66–3.84 全灭；密叶前景叶面渲染均匀同样露馅。默认配方 = subtle grain + 中下部水面/湿石锚 + 落叶稀疏化 + 远景单树（ginkgo-creek-anchor AI 7.50、提亮变体 AI 8.00/ai_gap −0.33）。强颗粒处理停用，禁用密叶前景满铺。
+- **后期强提亮反噬**：1.38× 强提亮后 AI 跌至 6.67、votes 1/3 定死——亮度必须在生成端解决（提示直接写明晨光/晴日高亮度光照），禁用后期强提亮救图；温和提亮变体仅作同赛选项，不得冒充生成端亮度。
+
 ## 禅意视频动态格式 v2（2026-12-23，用户批评纯静态后推倒重做）
 - 静态慢推近退役（已发布且有信号的样本保留不动）。新格式 15 秒/24fps，渲染器 ~/workspace/instagram-setup/wallpaper-art/make_dynamic_reel.py（+test_make_dynamic_reel.py）。
 - 结构：0-3s 钩子（快速 ease-out 推近 1.03→1.45 + 大字衬线短句逐字浮现 + 暖光扫过）→ 切主体特写（zoom~1.7 缓漂 + 前景/背景视差反向微移）→ 切留白区慢摇（小字短句）→ 切全图收尾（Comment "calm" 浮现）。切点自动吸附音乐 onset（目标 3/7/11s ±0.7s）。
