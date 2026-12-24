@@ -35,6 +35,7 @@ class BuildPinQueueTests(unittest.TestCase):
             "description": "Description",
             "link": "https://www.etsy.com/listing/4646256549/example",
             "alt_text": "Example",
+            "board": "Zen Minimal Wallpapers",
         }
         self.assertTrue(q.validate_queue([item], require_files=False))
         with self.assertRaises(ValueError):
@@ -47,7 +48,11 @@ class BuildPinQueueTests(unittest.TestCase):
         # Regression (2026-12-24): wave reports claimed the pin queue grew
         # 40->70 while PACKS still held only L23-L25, so rebuilds silently
         # produced a 30-item queue missing every pack listed after L25.
-        expected = {"L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31"}
+        # Extended 2026-12-25: PACKS must cover all 13 live packs, and every
+        # queue item must carry an explicit target board (the Zen Animal
+        # board sat empty because items had no board assignment at all).
+        expected = {"L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31",
+                    "L32", "L33", "L34", "L35", "L36"}
         self.assertEqual(set(q.PACKS), expected)
         ids = [cfg["listing_id"] for cfg in q.PACKS.values()]
         self.assertEqual(len(ids), len(set(ids)))
@@ -57,7 +62,21 @@ class BuildPinQueueTests(unittest.TestCase):
                 f"https://www.etsy.com/listing/{cfg['listing_id']}/x"
                 for cfg in q.PACKS.values()}
         items = q.collect_pack_items("/nonexistent", urls)
-        self.assertEqual(len(items), 80)
+        self.assertEqual(len(items), 130)
+        boards = {"Zen Minimal Wallpapers", "Zen Animal Wallpapers",
+                  "Zen Landscape Wallpapers"}
+        for item in items:
+            self.assertIn(item["board"], boards, item["listing_key"])
+        by_pack = {}
+        for item in items:
+            by_pack.setdefault(item["source_pack"], set()).add(item["board"])
+        # Animal packs route to the animal board; L28 is landscapes, not
+        # animals (2026-12-25 analytics-fix: brief's "l28 animal" was wrong).
+        for pack in ("L24", "L27", "L29"):
+            self.assertEqual(by_pack[pack], {"Zen Animal Wallpapers"}, pack)
+        self.assertEqual(by_pack["L28"], {"Zen Landscape Wallpapers"})
+        self.assertEqual(by_pack["L23"], {"Zen Minimal Wallpapers"})
+        self.assertEqual(by_pack["L31"], {"Zen Minimal Wallpapers"})
         per_pack = {}
         for item in items:
             per_pack[item["source_pack"]] = per_pack.get(item["source_pack"], 0) + 1
