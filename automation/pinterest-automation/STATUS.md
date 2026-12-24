@@ -223,6 +223,30 @@ Etsy 店铺场景可用：
 7. 用户在 app card 上传录屏并提交 Standard；记录日期。
 8. Pinterest 明确批准后才 touch `standard_approved`，先发 3 条并公开回读 board/Pin/link，再恢复每日 3 条。
 
+## 2026-12-24 pin 队列口径核实与修复（看门狗发现，父级派工）
+
+**核实结论：wave2–wave5 报告的「队列已追加（40→50→60→70）」与磁盘事实不符，属报告口径虚报/未落盘。**
+
+- 实际生成器在 `~/workspace/pinterest-automation/build_pin_queue.py`（不在 pinterest-promo/）；它每次运行都按 PACKS **全量重建并覆盖** `pin_queue_batch1.json` 与 `pin_queue_champions_hold.json`，手工追加无法留存。
+- 核实前磁盘队列实测 **30 条**（仅 L23/L24/L25 各 10 条）；把生成器输出到临时目录与磁盘文件逐字节比对，**完全一致** —— 即磁盘文件就是 PACKS={L23,L24,L25} 的纯脚本产物，l27–l31 从未真正入队。wave6 报告已如实标注此不一致。
+- 结构性卡点：生成器只从 Etsy stats 快照（`hidden_files/stats/etsy_*.jsonl`）读 listing 的 `url` 字段、禁止用 ID 拼链接，而快照停在 2026-12-23、且不含 l27 之后任何 listing 的 URL —— 即使有人改 PACKS，重建也会直接报错。这就是新包一直没进队列的根因。
+
+**修复（2026-12-24 完成）：**
+
+1. 跑 `etsy-automation/stats.py` 刷新快照（只读拉取）：8 个 active listing 全部落盘，l27–l31 的官方 `url` 已可从快照读取。
+2. `build_pin_queue.py` 的 PACKS 补登记 5 包（listing_id 均经 Etsy API 快照核对）：
+   - L27 禅意小动物 Vol.2 = 4647436371
+   - L28 禅意风景 Vol.2 = 4647464162
+   - L29 手绘插画小动物 = 4647505300
+   - L30 雪景 = 4647517202
+   - L31 禅意 = 4647540278
+   设计名取自各包 `build_pack.py` 的 ITEMS 顺序，图片用各包 `phone-lockscreen_1170x2532` 实际产品图。
+3. 重建后逐包核对：**生产队列共 80 条，8 包 × 10 条**，每条 `link` 均指向其自身 listing 的官方 URL，80 个图片文件全部存在，listing_key 无重复。冠军池 HOLD 队列仍 49 条（未动）。
+4. 新增回归测试 `tests/test_build_pin_queue.py::test_packs_cover_all_live_listings`，锁定 PACKS 必须覆盖全部 8 个 live 包、每包 10 条、共 80 条且链接与 listing_id 一致；`python3 -m unittest` 4/4 通过。
+5. **未实际发 pin**：API 仍在 Trial 审核（App ID 1661085），队列仅就绪待发。
+
+> 口径备忘：此后任何波次报告写「Pinterest 队列已追加」必须以重建后回读 `pin_queue_batch1.json` 的实际条数为准；新包上架的标准动作 = stats 快照刷新 → PACKS 补登记 → 重建 → 回读计数，四步缺一不可。
+
 ## 2026-12-24 新号重建（用户拍板弃旧 app）
 - 新品牌号 @ZenPixelWalls（邮箱 tang.ziyi001@gmail.com，密码 Secure Vault），Business 已转，logo 头像，简介/网站已填；三 board 已建：Zen Minimal / Zen Animal / Zen Landscape Wallpapers。
 - 邮箱已确认（用户提供确认码完成）。
