@@ -67,6 +67,7 @@
 - 禅意类：物理成立优先（上轮系统性死因）。风景类：AI 味是主要死因，纸纹/颗粒/低饱和分级必做，避完美倒影等 AI tell。
 - 每波结束更新 champion-pools/POOL-STATUS.md 与本文件进度；成包即上架不等其他池。
 - 进度表（成包数）：8/20 已上架（l23/l24/l25/l27/l28/l29/l30/l31）；冠军池在途：银杏 4/10、薰衣草 4/10、晚霞 3/10、竹林 1/10、枫叶 3/10（+1 prov-swap）；动物/风景/插画/雪景/禅意已成包（替补各留池）。wave6：prov 微修三测仅 moon-gate R1 过线（swap margin 仍差）、新产确认 +5、禅意满池成包 l31（listing 4647540278），细节见 waves/wave-2026-12-24-06.md。
+- **wave7 后（2026-12-24）**：确认 +1（lavender-stone-cottage-path），未过 8（maple-fixed 时钟 4.33 维持 prov-swap 并停止复测、bamboo-cand1 时钟 5.0 近失、ginkgo-temple-gate 双近失、lavender-lake-dawn AI 6.83、sunset-cliff-grass 时钟 6.67、maple-pond 时钟 5.5、bamboo-fog-valley 时钟+ai_gap、ginkgo-riverbank 多轴）。无池满 10，本波 0 成包，进度维持 8/20。水位：银杏 4/10、薰衣草 5/10、晚霞 3/10、枫叶 3/10（+prov）、竹林 1/10（+prov）。系统性死因=时钟轴（上部偏亮），下波加时钟预检。细节见 waves/wave-2026-12-24-07.md。
 - wave1 阻塞（需父级浏览器任务）：①写实无字头部补抓——08:51 补抓的 2 张经像素比对证实与存档 zen1/cat1 为同一张图（重编码），禅意/动物仍各只有 3 张合格头部，stone-lantern、snow-orange-cat 转正复测继续阻塞，须补抓**不同帖**头部各 1 张；②题材 5 冬日雪景头部 4 张未抓（浏览器任务未派成）；③7 个⚠️题材待站内验流量（见上）。
 
 ## 定版名单与排产队列（2026-12-24 09:27 定版）
