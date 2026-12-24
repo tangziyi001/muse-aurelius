@@ -61,6 +61,10 @@ PACKS = {
         listing=4647836309, cover=5, mockup=1,
         others=[2, 3, 4, 6, 7, 8, 9],
         title="Golden Ginkgo", sub="ten golden silences"),
+    "l36-maple-champions": dict(
+        listing=4647897739, cover=1, mockup=5,
+        others=[2, 3, 4, 6, 7, 8, 9],
+        title="Crimson Maple", sub="ten crimson silences"),
 }
 
 
