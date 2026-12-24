@@ -79,6 +79,98 @@ PACKS = {
             "#naturewallpaper #zenwallpaper #lockscreen"
         ),
     },
+    "L27": {
+        "listing_id": 4647436371,
+        "directory": "l27-zen-animals-champions",
+        "file_prefix": "zen-animals_L27_phone-lockscreen_1170x2532_",
+        "pack_title": "Zen Animal Wallpapers Vol. 2 | Minimal Lockscreen Pack",
+        "designs": [
+            "Seal Pup", "Twin Owlets", "Rabbit in Mist", "Sleeping Red Panda",
+            "Hedgehog", "Red Panda in Bamboo", "Squirrel", "Deer in Meadow",
+            "Fox on Ridge", "Crane in Mist",
+        ],
+        "description": (
+            "A small animal, a quiet phrase and a lot of empty sky. This design "
+            "is from the 10-piece Zen Animal Vol. 2 digital wallpaper pack, "
+            "with matching lock-screen and clean home-screen versions in 4K. "
+            "Instant download on Etsy. #animalwallpaper #cutewallpaper "
+            "#zenwallpaper #lockscreen"
+        ),
+    },
+    "L28": {
+        "listing_id": 4647464162,
+        "directory": "l28-zen-landscapes-champions",
+        "file_prefix": "zen-landscapes_L28_phone-lockscreen_1170x2532_",
+        "pack_title": "Zen Landscape Wallpapers Vol. 2 | Minimal Lockscreen Pack",
+        "designs": [
+            "Sea of Clouds", "Alpine Lake", "Volcano", "Lone Peak",
+            "Misty Lake", "Glacier Fjord", "Rice Terraces", "Misty Coast",
+            "Foggy Dunes", "Waterfall Valley",
+        ],
+        "description": (
+            "A quiet, low-saturation landscape with clean space for the clock. "
+            "This design is from the 10-piece Zen Landscape Vol. 2 digital "
+            "wallpaper pack, with matching lock-screen and clean home-screen "
+            "versions in 4K. Instant download on Etsy. #landscapewallpaper "
+            "#naturewallpaper #zenwallpaper #lockscreen"
+        ),
+    },
+    "L29": {
+        "listing_id": 4647505300,
+        "directory": "l29-illustration-champions",
+        "file_prefix": "illustration_L29_phone-lockscreen_1170x2532_",
+        "pack_title": "Illustrated Animal Wallpapers | Hand-Drawn Lockscreen Pack",
+        "designs": [
+            "Orange Cat in Rain", "Twin Owls", "Red Fox in Autumn",
+            "White Rabbit", "Curled Fox", "Black Cat and Moon",
+            "Fawn Among Blossoms", "Deer by Birch Trees",
+            "Hedgehog in Garden", "Bear Cub in Meadow",
+        ],
+        "description": (
+            "A hand-drawn animal, a quiet phrase and soft watercolor space. "
+            "This design is from the 10-piece Illustrated Animal digital "
+            "wallpaper pack, with matching lock-screen and clean home-screen "
+            "versions in 4K. Instant download on Etsy. #illustratedwallpaper "
+            "#animalwallpaper #cutewallpaper #lockscreen"
+        ),
+    },
+    "L30": {
+        "listing_id": 4647517202,
+        "directory": "l30-snow-champions",
+        "file_prefix": "snow_L30_phone-lockscreen_1170x2532_",
+        "pack_title": "Snow Wallpapers | Winter Lockscreen Pack",
+        "designs": [
+            "Snowy Lake and Pines", "Cabin Window in Snow",
+            "Bare Tree and Moon", "Frozen River", "Field Fence in Snow",
+            "Lake at Dawn", "Frozen Falls", "Forest Path in Snow",
+            "Ridge Sunrise", "Mirror Lake",
+        ],
+        "description": (
+            "A quiet winter scene with clean space for the clock. This design "
+            "is from the 10-piece Snow digital wallpaper pack, with matching "
+            "lock-screen and clean home-screen versions in 4K. Instant "
+            "download on Etsy. #snowwallpaper #winterwallpaper "
+            "#naturewallpaper #lockscreen"
+        ),
+    },
+    "L31": {
+        "listing_id": 4647540278,
+        "directory": "l31-zen-champions",
+        "file_prefix": "zen_L31_phone-lockscreen_1170x2532_",
+        "pack_title": "Zen Wallpapers | Minimal Lockscreen Pack",
+        "designs": [
+            "Bamboo Shadow", "Candle and Stone", "Incense Smoke",
+            "Kettle Shadow", "Moss Steps", "Stone Lantern", "Stone Stack",
+            "Tea Steam", "Bronze Bell", "Stone Lantern at Dusk",
+        ],
+        "description": (
+            "A quiet zen still life: one small motif, one short phrase and "
+            "generous negative space. This design is from the 10-piece Zen "
+            "digital wallpaper pack, with matching lock-screen and clean "
+            "home-screen versions in 4K. Instant download on Etsy. "
+            "#zenwallpaper #minimalwallpaper #lockscreen #calmaesthetic"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
