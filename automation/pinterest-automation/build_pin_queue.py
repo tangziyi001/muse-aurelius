@@ -171,6 +171,24 @@ PACKS = {
             "#zenwallpaper #minimalwallpaper #lockscreen #calmaesthetic"
         ),
     },
+    "L32": {
+        "listing_id": 4647688041,
+        "directory": "l32-sunset-champions",
+        "file_prefix": "sunset_L32_phone-lockscreen_1170x2532_",
+        "pack_title": "Sunset Wallpapers | Dusk Lockscreen Pack",
+        "designs": [
+            "Sea Horizon", "Lake Pier", "Marsh Reeds", "Dune Grass",
+            "Marsh Boardwalk", "Lake Pier Glow", "Reed Bank at Dusk",
+            "Dune Grass Sky", "Stone Jetty Sky", "Glow Shore",
+        ],
+        "description": (
+            "A quiet dusk scene with a clean sky for the clock. This design "
+            "is from the 10-piece Sunset digital wallpaper pack, with matching "
+            "lock-screen and clean home-screen versions in 4K. Instant "
+            "download on Etsy. #sunsetwallpaper #duskwallpaper "
+            "#naturewallpaper #lockscreen"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
