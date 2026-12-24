@@ -50,7 +50,7 @@ PACKS = {
         others=[1, 2, 3, 4, 7, 8, 9],
         title="Lavender Fields", sub="ten purple evenings"),
     "l34-bamboo-champions": dict(
-        listing=0, cover=5, mockup=1,
+        listing=4647775922, cover=5, mockup=1,
         others=[2, 3, 4, 6, 7, 8, 9],
         title="Bamboo Grove", sub="ten green silences"),
     "l31-zen-champions": dict(
