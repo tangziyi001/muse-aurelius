@@ -21,6 +21,7 @@ stay soft. / move gently. / rest here. / nothing to prove. / the light returns. 
 - l23–l31：库 A 整套（9 个包共用，用户 2026-12-24 指出「都是那几个」）。
 - l32 起：每包在此登记实际用句。
 - l32 晚霞包（2026-12-24 wave12）：库 D 前 10 对全用——诸行无常 / 应无所住 / 心无挂碍 / 色即是空 / 不生不灭 / 如梦幻泡影 / 一花一世界 / 本来无一物 / 平常心是道 / 吃茶去。未用：观自在、万法唯心（留 l33 优先，另需补新对句避免整套重复）。
+- l33 薰衣草包（2026-12-24 wave14）：补入 8 对新句（照见五蕴皆空 / 应作如是观 / 无智亦无得 / 远离颠倒梦想 / 本来面目 / 不立文字 / 万法归一 / 明心见性）后整套用——观自在 / 万法唯心 / 照见五蕴皆空 / 应作如是观 / 无智亦无得 / 远离颠倒梦想 / 本来面目 / 不立文字 / 万法归一 / 明心见性。与 l32 整套零重复。
 
 ## 库 D：佛经极短句（中英双语）— 2026-12-24 16:03 用户亲令，现行唯一文字来源
 - 规则：自下一包起，壁纸上的字一律用库 D 的中英对句——中文佛经原文极短句为主字，英文译句小字副行；库 A/B/C 英文短句停止用于新包（已上架包不回改）。每包抽 10 对不与上包整套重复，用后回填。
@@ -40,5 +41,13 @@ stay soft. / move gently. / rest here. / nothing to prove. / the light returns. 
 | 吃茶去 | go drink tea | 赵州公案；通行译法 |
 | 观自在 | beholding, at ease | 《心经》观自在菩萨名号意译 |
 | 万法唯心 | all things are mind only | 《华严经》；通行译法（mind only） |
+| 照见五蕴皆空 | seeing the aggregates as empty | 《心经》「照见五蕴皆空」；通行译法取短式 |
+| 应作如是观 | look at it thus | 《金刚经》「应作如是观」；Conze 译意取短式 |
+| 无智亦无得 | no wisdom, no attainment | 《心经》；Conze: "no knowledge, no attainment" 取短式 |
+| 远离颠倒梦想 | far from delusions | 《心经》「远离颠倒梦想」；Conze 译意取短式 |
+| 本来面目 | one's original face | 禅宗公案；通行译法 |
+| 不立文字 | beyond words | 禅宗「不立文字」；通行译法取短式 |
+| 万法归一 | all returns to one | 禅宗公案；通行译法 |
+| 明心见性 | seeing one's own nature | 禅宗；通行译法取短式 |
 
 注（2026-12-24 16:04 用户问「英文是官方翻译吗」后修订）：佛经无单一「官方」英译；上表英文一律改用已出版译本措辞（Conze / Red Pine / 通行译法），为版式取短式处已在出处列注明，不再用自创译句。
