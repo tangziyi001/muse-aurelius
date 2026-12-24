@@ -26,6 +26,7 @@ DEFAULT_PROMO_DIR = os.path.join(WORKSPACE, "pinterest-promo")
 PACKS = {
     "L23": {
         "listing_id": 4646256549,
+        "board": "Zen Minimal Wallpapers",
         "directory": "l23-zen-minimal",
         "file_prefix": "zen-minimal_L23_phone_1170x2532_",
         "pack_title": "Let Go | Zen Minimal Lockscreen Wallpapers",
@@ -44,6 +45,7 @@ PACKS = {
     },
     "L24": {
         "listing_id": 4646633781,
+        "board": "Zen Animal Wallpapers",
         "directory": "l24-zen-animals",
         "file_prefix": "zen-animals_L24_phone_1170x2532_",
         "pack_title": "Zen Animal Wallpapers | Cute Minimal Lockscreen Pack",
@@ -62,6 +64,7 @@ PACKS = {
     },
     "L25": {
         "listing_id": 4646611784,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l25-zen-landscapes",
         "file_prefix": "zen-landscapes_L25_phone_1170x2532_",
         "pack_title": "Zen Landscape Wallpapers | Mountain Lockscreen Pack",
@@ -81,6 +84,7 @@ PACKS = {
     },
     "L27": {
         "listing_id": 4647436371,
+        "board": "Zen Animal Wallpapers",
         "directory": "l27-zen-animals-champions",
         "file_prefix": "zen-animals_L27_phone-lockscreen_1170x2532_",
         "pack_title": "Zen Animal Wallpapers Vol. 2 | Minimal Lockscreen Pack",
@@ -99,6 +103,7 @@ PACKS = {
     },
     "L28": {
         "listing_id": 4647464162,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l28-zen-landscapes-champions",
         "file_prefix": "zen-landscapes_L28_phone-lockscreen_1170x2532_",
         "pack_title": "Zen Landscape Wallpapers Vol. 2 | Minimal Lockscreen Pack",
@@ -117,6 +122,7 @@ PACKS = {
     },
     "L29": {
         "listing_id": 4647505300,
+        "board": "Zen Animal Wallpapers",
         "directory": "l29-illustration-champions",
         "file_prefix": "illustration_L29_phone-lockscreen_1170x2532_",
         "pack_title": "Illustrated Animal Wallpapers | Hand-Drawn Lockscreen Pack",
@@ -136,6 +142,7 @@ PACKS = {
     },
     "L30": {
         "listing_id": 4647517202,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l30-snow-champions",
         "file_prefix": "snow_L30_phone-lockscreen_1170x2532_",
         "pack_title": "Snow Wallpapers | Winter Lockscreen Pack",
@@ -155,6 +162,7 @@ PACKS = {
     },
     "L31": {
         "listing_id": 4647540278,
+        "board": "Zen Minimal Wallpapers",
         "directory": "l31-zen-champions",
         "file_prefix": "zen_L31_phone-lockscreen_1170x2532_",
         "pack_title": "Zen Wallpapers | Minimal Lockscreen Pack",
@@ -173,6 +181,7 @@ PACKS = {
     },
     "L32": {
         "listing_id": 4647688041,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l32-sunset-champions",
         "file_prefix": "sunset_L32_phone-lockscreen_1170x2532_",
         "pack_title": "Sunset Wallpapers | Dusk Lockscreen Pack",
@@ -191,6 +200,7 @@ PACKS = {
     },
     "L33": {
         "listing_id": 4647752549,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l33-lavender-champions",
         "file_prefix": "lavender_L33_phone-lockscreen_1170x2532_",
         "pack_title": "Lavender Wallpapers | Purple Field Lockscreen Pack",
@@ -210,6 +220,7 @@ PACKS = {
     },
     "L34": {
         "listing_id": 4647775922,
+        "board": "Zen Landscape Wallpapers",
         "directory": "l34-bamboo-champions",
         "file_prefix": "bamboo_L34_phone-lockscreen_1170x2532_",
         "pack_title": "Bamboo Wallpapers | Green Grove Lockscreen Pack",
@@ -228,6 +239,45 @@ PACKS = {
             "#lockscreen"
         ),
     },
+    "L35": {
+        "listing_id": 4647836309,
+        "board": "Zen Landscape Wallpapers",
+        "directory": "l35-ginkgo-champions",
+        "file_prefix": "ginkgo_L35_phone-lockscreen_1170x2532_",
+        "pack_title": "Ginkgo Wallpapers | Golden Leaves Lockscreen Pack",
+        "designs": [
+            "Avenue Sun", "Avenue Sunset", "Falling Leaves",
+            "Leaf Carpet Sky", "Lantern Path", "Pond Glow", "Pond",
+            "Stone Steps", "Carpet Tree", "Terrace Carpet",
+        ],
+        "description": (
+            "Golden ginkgo leaves and a clean sky for the clock. This design "
+            "is from the 10-piece Ginkgo digital wallpaper pack, with "
+            "matching lock-screen and clean home-screen versions in 4K. "
+            "Instant download on Etsy. #ginkgowallpaper #autumnwallpaper "
+            "#naturewallpaper #lockscreen"
+        ),
+    },
+    "L36": {
+        "listing_id": 4647897739,
+        "board": "Zen Landscape Wallpapers",
+        "directory": "l36-maple-champions",
+        "file_prefix": "maple_L36_phone-lockscreen_1170x2532_",
+        "pack_title": "Maple Wallpapers | Crimson Leaves Lockscreen Pack",
+        "designs": [
+            "Temple Wall", "Mountain Mist", "Stream Bridge",
+            "Pond Leaf Water", "Branch Over Stream", "Creek Falls",
+            "Stream Glow", "Pond Sun", "Stream Bridge II",
+            "Stream Bridge III",
+        ],
+        "description": (
+            "Crimson maple leaves and a clean sky for the clock. This "
+            "design is from the 10-piece Maple digital wallpaper pack, "
+            "with matching lock-screen and clean home-screen versions "
+            "in 4K. Instant download on Etsy. #maplewallpaper "
+            "#autumnwallpaper #naturewallpaper #lockscreen"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
@@ -240,7 +290,7 @@ CHAMPION_TARGETS = {
 
 REQUIRED_FIELDS = {
     "listing_key", "listing_id", "image_path", "title", "description",
-    "link", "alt_text",
+    "link", "alt_text", "board",
 }
 
 
@@ -298,6 +348,7 @@ def collect_pack_items(art_root, urls):
                 "description": cfg["description"][:500],
                 "link": urls[cfg["listing_id"]],
                 "alt_text": f"{design} design from {cfg['pack_title']}"[:500],
+                "board": cfg["board"],
                 "asset_status": "in_listing",
                 "source_pack": key,
             })
@@ -337,6 +388,7 @@ def collect_champion_items(art_root, urls):
                 )[:500],
                 "link": urls[cfg["listing_id"]],
                 "alt_text": f"{design} champion-pool phone wallpaper preview"[:500],
+                "board": cfg["board"],
                 "asset_status": "champion_pool_unlisted",
                 "source_pack": pack_key,
                 "hold_reason": (
