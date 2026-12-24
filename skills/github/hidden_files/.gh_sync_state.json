@@ -260,7 +260,7 @@
   "skills/github/bin/gh_push_simple.py": "eeeaae55dbe216dd4146d30046c7305eb1bbcc11b12629dc87d35ae9a5439dd1",
   "skills/github/bin/gh_sync.py": "6de7d4af3c4f2949f32f1497c4d327f80efbc1e51343231a9302012dfef3e730",
   "skills/github/bin/test_gh_sync.py": "0d6abf7e75318ef39cc5bd134c8c559dc02c2c6d9bda2517181a6ff927e77dfa",
-  "skills/github/hidden_files/.gh_sync_state.json": "2b698fb2e28d928b58f46fdc235d19ffbf0bd8fbf6a57f0a320835d64677294b",
+  "skills/github/hidden_files/.gh_sync_state.json": "b7687ecf7c8a91547176e4c0b17a2552ab0abe80c9e42418bfebcd14eb58b773",
   "skills/instagram-automation/SKILL.md": "0dabc529b927f77908d938c24d76ff251457ccbf7aca7d3c7f4be5003037e018",
   "skills/live-wallpaper-pipeline/SKILL.md": "be7a43b96a29b1c22ae56e298bf4cab053ed9f62927d1662cb57dfed60df2f44",
   "skills/live-wallpaper-pipeline/bin/build_livephoto_pair.py": "6f4b76f93a6ce7d85729d1eb2d2f87f18e93c21ecebb5f685467b89eca77ab46",
@@ -284,14 +284,15 @@
   "wallpaper-factory/AESTHETICS-PLAYBOOK.md": "b4ad2ca4c93c01ac7987fa51cad9fa98515041e2095261daf2281b3e6def0055",
   "wallpaper-factory/BLIND-TEST-PROTOCOL.md": "e088aac0032022192a35900556b7b99d5dea8b56fd335aa05e264b4e4f0bc4fa",
   "wallpaper-factory/FLOWCHART.md": "622f5911a44dc822dadf08f577c5f2200bf2485af07b8b7de0b13d2b7d01a6e1",
-  "wallpaper-factory/PLAN-20-PACKS.md": "31fa0a0f74389c76ca3e13f7bc83ffcbdb5673eca8adfbfe59847d1320f83052",
+  "wallpaper-factory/PLAN-20-PACKS.md": "d7b5ca8966736486814a47f28be7a3608d86bf8887ae007fcc52a7b4a6f4c6a8",
   "wallpaper-factory/README.md": "320a4a3350dea011d51e422db6a11e722db942a85e9051f004d30059aa69b1e9",
   "wallpaper-factory/batch_dynamic.py": "84ce251fcb436e8cc0885e1bb3a450546d8d34c0d3879d1a22c3f2fb66131d15",
-  "wallpaper-factory/build_listing_images.py": "5d71ab491b7b3160d0ae633a2bcf8e5a0c9ca467c88df3d0f6dbcbb0ecbf07eb",
+  "wallpaper-factory/build_listing_images.py": "dd9361e333f1d9a4d5f6af9137dd11f3dd1742ecf3f1eec246e7a76a8c55626f",
   "wallpaper-factory/make_dynamic_reel.py": "ab0582d921cced763c3e2e5713ae1e95a1389e150d155dce7c18823f6a1dcb66",
   "wallpaper-factory/make_zen_videos.py": "0a7712393fd0db27c27d9be14cba0eb8982721ef0fe863cdd99ce80bd1802708",
   "wallpaper-factory/test_build_listing_images.py": "03076c1036442ca4d64c3d25c903bba52f8f379eb6deb51cca1394cb6061fdc9",
   "wallpaper-factory/test_make_dynamic_reel.py": "55c3da1e22bbdb61affd1ef927a928fc3183541080ef4157ab8f1856064c6716",
   "wallpaper-factory/test_make_zen_videos.py": "d4975335f656b5e47a90983e5687e092f3576d0ccb75351f2a5ddcbc462afdab",
-  "wallpaper-factory/waves/wave-2026-12-24-01.md": "f699f81101716eb45098cb9c903648582dffb0a395e27eaa88aaa104e1c255e8"
+  "wallpaper-factory/waves/wave-2026-12-24-01.md": "f699f81101716eb45098cb9c903648582dffb0a395e27eaa88aaa104e1c255e8",
+  "wallpaper-factory/waves/wave-2026-12-24-02.md": "f55a46c572d5f622ba58107d105fefd65dc7a3600c17601feec3ae9fb0fdc692"
 }
