@@ -66,9 +66,11 @@
 - 每题材先抓同题材同风格小红书头部 4 张（无字组/有字组分开），再生产候选 ≥3 选 1，过赛入池。
 - 禅意类：物理成立优先（上轮系统性死因）。风景类：AI 味是主要死因，纸纹/颗粒/低饱和分级必做，避完美倒影等 AI tell。
 - 每波结束更新 champion-pools/POOL-STATUS.md 与本文件进度；成包即上架不等其他池。
-- 进度表（成包数）：8/20 已上架（l23/l24/l25/l27/l28/l29/l30/l31）；冠军池在途：银杏 4/10、薰衣草 4/10、晚霞 3/10、竹林 1/10、枫叶 3/10（+1 prov-swap）；动物/风景/插画/雪景/禅意已成包（替补各留池）。wave6：prov 微修三测仅 moon-gate R1 过线（swap margin 仍差）、新产确认 +5、禅意满池成包 l31（listing 4647540278），细节见 waves/wave-2026-12-24-06.md。
+- 进度表（成包数）：8/20 已上架（l23/l24/l25/l27/l28/l29/l30/l31）；冠军池在途（wave10 后）：银杏 4/10（+prov-swap 1）、薰衣草 5/10（+prov 2）、晚霞 6/10、竹林 3/10、枫叶 3/10（+prov）；动物/风景/插画/雪景/禅意已成包（替补各留池）。wave6：prov 微修三测仅 moon-gate R1 过线（swap margin 仍差）、新产确认 +5、禅意满池成包 l31（listing 4647540278），细节见 waves/wave-2026-12-24-06.md。
 - **wave7 后（2026-12-24）**：确认 +1（lavender-stone-cottage-path），未过 8（maple-fixed 时钟 4.33 维持 prov-swap 并停止复测、bamboo-cand1 时钟 5.0 近失、ginkgo-temple-gate 双近失、lavender-lake-dawn AI 6.83、sunset-cliff-grass 时钟 6.67、maple-pond 时钟 5.5、bamboo-fog-valley 时钟+ai_gap、ginkgo-riverbank 多轴）。无池满 10，本波 0 成包，进度维持 8/20。水位：银杏 4/10、薰衣草 5/10、晚霞 3/10、枫叶 3/10（+prov）、竹林 1/10（+prov）。系统性死因=时钟轴（上部偏亮），下波加时钟预检。细节见 waves/wave-2026-12-24-07.md。
 - **wave8 后（2026-12-24）**：时钟预检落地（新产时钟轴 9.17–9.67，总闸关闭）；微修批测 4 张全 FAIL（局部亮雾型时钟，均值预检失效）；新产 R1 PASS 3 但 swap AI 轴跌破记 provisional-swap（ginkgo×2、sunset×1），lavender 3 张死质感轴。确认 +0，无池满 10，进度维持 8/20。水位：银杏 4/10（+prov-swap 2）、薰衣草 5/10、晚霞 3/10（+prov-swap 1）、枫叶 3/10（+prov）、竹林 1/10（+prov）。细节见 waves/wave-2026-12-24-08.md。
+- **wave9 后（2026-12-24）**：时钟预检升级 v2 分块最亮块口径（8 测试全过；存量复检证实 wave8 微修批最亮块 155.7–171.5 全不过）；prov-swap 复测 3 张全 FAIL 定死（AI 6.17–6.83）；lavender 近景花穗质感治愈（7.83–8.33）但 3 张仅死 ai_gap 对实拍头部（1.16–1.50）记近失；新产确认 +2（bamboo-stream-rocks-dusk、sunset-marsh-boardwalk 双 PASS）。无池满 10，进度维持 8/20。水位：银杏 4/10、薰衣草 5/10（+近失 prov 3）、晚霞 4/10、枫叶 3/10（+prov）、竹林 2/10。ai_gap 对实拍头部成跨池总闸，口径去留待用户裁定。细节见 waves/wave-2026-12-24-09.md。
+- **wave10 后（2026-12-24）**：新裁定首波（标准只升不降 (a) 路线 + 明暗轴六轴口径落地）；AI 轴攻破（lavender AI 8.83/ai_gap −3.16），新总闸转时钟轴主观口径（繁密纹理上部）；clockfix 复赛救回并确认 +3（bamboo-creek-dusk-v2、sunset-marsh-reeds-v2、sunset-lake-pier-bright），ginkgo-rain-clockfix 记 provisional-swap。无池满 10，进度维持 8/20。水位：银杏 4/10（+prov-swap 1）、薰衣草 5/10（+prov 2）、晚霞 6/10、枫叶 3/10（+prov）、竹林 3/10。细节见 waves/wave-2026-12-24-10.md。
 - wave1 阻塞（需父级浏览器任务）：①写实无字头部补抓——08:51 补抓的 2 张经像素比对证实与存档 zen1/cat1 为同一张图（重编码），禅意/动物仍各只有 3 张合格头部，stone-lantern、snow-orange-cat 转正复测继续阻塞，须补抓**不同帖**头部各 1 张；②题材 5 冬日雪景头部 4 张未抓（浏览器任务未派成）；③7 个⚠️题材待站内验流量（见上）。
 
 ## 定版名单与排产队列（2026-12-24 09:27 定版）
