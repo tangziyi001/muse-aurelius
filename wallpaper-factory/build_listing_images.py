@@ -57,6 +57,10 @@ PACKS = {
         listing=4647540278, cover=7, mockup=1,
         others=[2, 3, 4, 5, 6, 9, 10],
         title="Zen Minimal Vol. 2", sub="ten more quiet reminders"),
+    "l35-ginkgo-champions": dict(
+        listing=4647836309, cover=5, mockup=1,
+        others=[2, 3, 4, 6, 7, 8, 9],
+        title="Golden Ginkgo", sub="ten golden silences"),
 }
 
 
