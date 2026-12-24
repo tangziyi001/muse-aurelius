@@ -52,3 +52,9 @@
   - innovation-07-tide-delivery-route（C4-E「包裹沿潮线排成一条路，一直排到小屋门口——海的派送路线」）创意分 9.4
   - 池文件：innovation-warm-impossible/pool/（每张含标准版 + 提亮版，2340×5064）。赛果全文与逐张分数：waves/innovation-02.md；比较图：batch-02/board-*.jpg（含 board-winners-vs-lew.jpg）。
   - 附带过线未入池（每概念只取最高一张）：C9-B 9.2、C9-E 9.3、C1-B 9.4、C4-A 9.2，留档 batch-02/raw/，下批可优先复核；C4-D 9.0 与 kraken 持平、未超越，不算过线。
+- batch-03（2026-12-25）：按系列潜力优先取概念库 C8 藤蔓慢快递（邮政宇宙）/ C2 晾晒阳光（家务宇宙）/ C10 被子里的海（家务宇宙），各 5 候选。**3 概念全部第一轮过线，无判负、无第二轮**——系统嫁接型概念继续保持 batch-02 以来的全过线纪录。**入池 3 张，创新池满 10/10，可成包（另行编号，上架/发布前交用户过目）**：
+  - innovation-08-vine-slow-mail（C8-B「藤蔓用一整个夏天把信送到二楼窗口，麻雀在窗台等签收」）创意分 9.4
+  - innovation-09-drying-sunlight（C2-A「最后一缕阳光像湿被子晾在绳上滴光，小孩端盆在下面接」）创意分 9.3
+  - innovation-10-sea-in-the-bed（C10-B「床单褶皱是微缩的海，纸船顺着褶皱的浪冲下来，床头灯是灯塔」）创意分 9.4
+  - 池文件：innovation-warm-impossible/pool/（每张含标准版 + 提亮版，2340×5064）。赛果全文与逐张分数：waves/innovation-batch03-vine-slow-mail.md、innovation-batch03-drying-sunlight.md、innovation-batch03-sea-in-the-bed.md；比较图：batch-03/board-*.jpg（含 board-winners-vs-lew.jpg）。
+  - 附带过线未入池（每概念只取最高一张）：C8-E 9.3、C8-A 9.1、C2-B 9.2、C2-D 9.1、C10-A 9.3、C10-E 9.1，留档 batch-03/raw/。未开产概念（留待扩池/下一包）：C3、C5、C6、C7、C11、C13、C14 与种子 4/5/6（种子 4/5 为月亮母题，受月亮封顶约束未用）。
