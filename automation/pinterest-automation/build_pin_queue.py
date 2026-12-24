@@ -208,6 +208,26 @@ PACKS = {
             "#lockscreen"
         ),
     },
+    "L34": {
+        "listing_id": 4647775922,
+        "directory": "l34-bamboo-champions",
+        "file_prefix": "bamboo_L34_phone-lockscreen_1170x2532_",
+        "pack_title": "Bamboo Wallpapers | Green Grove Lockscreen Pack",
+        "designs": [
+            "Stream Micro", "Stream Micro Alt", "Creek Rapids",
+            "Creek Rapids Alt", "Lake Ripples", "Stream Moss",
+            "Stream Wet", "Stream Wet Alt", "Stream Glow",
+            "Clearing Sun",
+        ],
+        "description": (
+            "A quiet bamboo grove with real water over stone and a clean "
+            "sky for the clock. This design is from the 10-piece Bamboo "
+            "digital wallpaper pack, with matching lock-screen and clean "
+            "home-screen versions in 4K. Instant download on Etsy. "
+            "#bamboowallpaper #greenwallpaper #naturewallpaper "
+            "#lockscreen"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
