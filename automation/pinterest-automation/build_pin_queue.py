@@ -189,6 +189,25 @@ PACKS = {
             "#naturewallpaper #lockscreen"
         ),
     },
+    "L33": {
+        "listing_id": 4647752549,
+        "directory": "l33-lavender-champions",
+        "file_prefix": "lavender_L33_phone-lockscreen_1170x2532_",
+        "pack_title": "Lavender Wallpapers | Purple Field Lockscreen Pack",
+        "designs": [
+            "Cottage Rows", "Lone Tree", "Rows at Dusk", "Field Path",
+            "Stone Cottage Path", "Lake Glow", "Rows to the Sun",
+            "Hillside Warm", "Hillside Curves", "Rows Perspective",
+        ],
+        "description": (
+            "A quiet lavender field at evening light with a clean sky for "
+            "the clock. This design is from the 10-piece Lavender digital "
+            "wallpaper pack, with matching lock-screen and clean "
+            "home-screen versions in 4K. Instant download on Etsy. "
+            "#lavenderwallpaper #purplewallpaper #naturewallpaper "
+            "#lockscreen"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
