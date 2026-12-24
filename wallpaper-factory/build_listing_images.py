@@ -19,19 +19,29 @@ PACKS = {
     "l23-zen-minimal": dict(listing=4646256549, cover=4, mockup=1,
                             others=[2, 3, 5, 7, 8, 9, 10],
                             title="Zen Minimal", sub="ten quiet reminders"),
-    "l24-zen-animals": dict(listing=4646633781, cover=1, mockup=2,
-                            others=[3, 4, 5, 6, 8, 9, 10],
+    "l24-zen-animals": dict(listing=4646633781, cover=6, mockup=2,
+                            others=[1, 3, 4, 5, 8, 9, 10],
                             title="Zen Animals", sub="ten small companions"),
     "l25-zen-landscapes": dict(listing=4646611784, cover=1, mockup=10,
                                others=[2, 3, 4, 6, 7, 8, 9],
                                title="Zen Landscapes", sub="ten vast silences"),
+    "l27-zen-animals-champions": dict(
+        listing=4647436371, cover=8, mockup=1,
+        others=[2, 3, 4, 5, 6, 9, 10],
+        title="Zen Animals Vol. 2", sub="ten more small companions"),
 }
 
 
 def design_path(pack, n):
-    hits = sorted((BASE / pack).glob(f"*_phone_1170x2532_{n:02d}.jpg"))
-    assert hits, f"{pack} design {n} missing"
-    return hits[0]
+    # Older packs ship one phone file per design; newer packs split it into
+    # lockscreen (with phrase) / homescreen (clean) — the listing template
+    # shows the phrase version, so prefer lockscreen there.
+    for pat in (f"*_phone_1170x2532_{n:02d}.jpg",
+                f"*_phone-lockscreen_1170x2532_{n:02d}.jpg"):
+        hits = sorted((BASE / pack).glob(pat))
+        if hits:
+            return hits[0]
+    raise AssertionError(f"{pack} design {n} missing")
 
 
 def background(img):
