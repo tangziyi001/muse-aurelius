@@ -33,6 +33,14 @@ PACKS = {
         listing=4647464162, cover=10, mockup=1,
         others=[2, 3, 4, 5, 6, 7, 8],
         title="Zen Landscapes Vol. 2", sub="ten more vast silences"),
+    "l29-illustration-champions": dict(
+        listing=4647505300, cover=8, mockup=1,
+        others=[2, 3, 4, 6, 7, 9, 10],
+        title="Illustrated Animals", sub="ten hand-drawn companions"),
+    "l30-snow-champions": dict(
+        listing=4647517202, cover=5, mockup=10,
+        others=[1, 2, 4, 6, 7, 8, 9],
+        title="Winter Snow", sub="ten quiet snowscapes"),
 }
 
 
