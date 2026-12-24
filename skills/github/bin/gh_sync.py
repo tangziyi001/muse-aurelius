@@ -41,6 +41,11 @@ EXCLUDE_PATTERNS = [
     r"/\.env$", r"\.env\.local$", r"credentials.*\.json$",
     r"\.pending_.*\.json$", r"publish_state.*\.json$",
     r"_costs\.json$", r"\.log$", r"\.DS_Store$",
+    # Sellable media NEVER goes to the code repo (2026-12-25 incident:
+    # netdisk pack zips + innovation raw images were pushed to a PUBLIC
+    # repo because wallpaper-factory was synced wholesale).
+    r"\.jpe?g$", r"\.png$", r"\.webp$", r"\.gif$",
+    r"\.zip$", r"\.mp4$", r"\.mov$", r"\.webm$",
 ]
 
 # Secret/PII patterns — files matching these are SKIPPED, not pushed
