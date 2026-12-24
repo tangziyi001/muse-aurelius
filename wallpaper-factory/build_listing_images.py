@@ -29,6 +29,10 @@ PACKS = {
         listing=4647436371, cover=8, mockup=1,
         others=[2, 3, 4, 5, 6, 9, 10],
         title="Zen Animals Vol. 2", sub="ten more small companions"),
+    "l28-zen-landscapes-champions": dict(
+        listing=4647464162, cover=10, mockup=1,
+        others=[2, 3, 4, 5, 6, 7, 8],
+        title="Zen Landscapes Vol. 2", sub="ten more vast silences"),
 }
 
 
