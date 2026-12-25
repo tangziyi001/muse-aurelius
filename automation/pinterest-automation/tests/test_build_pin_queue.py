@@ -87,6 +87,85 @@ class BuildPinQueueTests(unittest.TestCase):
             self.assertIn(f"/listing/{item['listing_id']}/", item["link"])
         self.assertEqual(per_pack, {key: 10 for key in expected})
 
+    def _live_urls(self, ids=None):
+        if ids is None:
+            ids = [cfg["listing_id"] for cfg in q.PACKS.values()]
+        return {lid: f"https://www.etsy.com/listing/{lid}/x" for lid in ids}
+
+    def test_reconcile_accepts_exact_live_set(self):
+        urls = q.reconcile_packs_with_live(self._live_urls())
+        self.assertEqual(len(urls), 15)
+
+    def test_reconcile_fails_loudly_when_pack_missing_from_live(self):
+        # Regression (2026-12-25): a stale stats snapshot showing only 13
+        # active listings silently excluded the live S1 Surreal pack from
+        # the pin queue. Reconciliation against the live set must raise,
+        # never silently drop a pack.
+        s1_id = q.PACKS["S1"]["listing_id"]
+        live = self._live_urls()
+        del live[s1_id]
+        with self.assertRaises(ValueError) as ctx:
+            q.reconcile_packs_with_live(live)
+        self.assertIn("S1", str(ctx.exception))
+
+    def test_reconcile_fails_when_live_listing_has_no_pack(self):
+        live = self._live_urls()
+        live[9999999999] = "https://www.etsy.com/listing/9999999999/x"
+        with self.assertRaises(ValueError):
+            q.reconcile_packs_with_live(live)
+
+    def test_fetch_live_active_listings_pages_and_maps_urls(self):
+        class FakeClient:
+            def __init__(self):
+                self.calls = []
+
+            def get_shop_id(self):
+                return 123
+
+            def get_shop_listings(self, shop_id, state=None, limit=100,
+                                  offset=0):
+                self.calls.append((state, limit, offset))
+                if offset == 0:
+                    results = [
+                        {"listing_id": 1000 + i,
+                         "url": f"https://www.etsy.com/listing/{1000 + i}/x"}
+                        for i in range(100)
+                    ]
+                else:
+                    results = [{"listing_id": 2000,
+                                "url": "https://www.etsy.com/listing/2000/x"}]
+                return {"results": results}
+
+        client = FakeClient()
+        urls = q.fetch_live_active_listings(client)
+        self.assertEqual(len(urls), 101)
+        self.assertEqual(urls[2000],
+                         "https://www.etsy.com/listing/2000/x")
+        self.assertTrue(all(c[0] == "active" for c in client.calls))
+        self.assertEqual([c[2] for c in client.calls], [0, 100])
+
+    def test_pending_queue_is_120_after_three_posted_packs(self):
+        # Regression (2026-12-25): the day's run reported a 100-pin pending
+        # list that omitted L37 entirely and excluded S1 on stale-snapshot
+        # grounds. With L23/L24/L32 posted, pending must be the other
+        # 12 packs x 10 = 120 pins, S1 and L37 included, boards intact.
+        urls = self._live_urls()
+        items = q.collect_pack_items("/nonexistent", urls)
+        pending = q.pending_items(items, {"L23", "L24", "L32"})
+        self.assertEqual(len(pending), 120)
+        by_pack = {}
+        for item in pending:
+            by_pack.setdefault(item["source_pack"], []).append(item)
+        self.assertEqual(
+            set(by_pack),
+            {"L25", "L27", "L28", "L29", "L30", "L31", "L33", "L34",
+             "L35", "L36", "L37", "S1"})
+        self.assertTrue(all(len(v) == 10 for v in by_pack.values()))
+        self.assertEqual({i["board"] for i in by_pack["S1"]},
+                         {"Zen Surreal Wallpapers"})
+        self.assertEqual({i["board"] for i in by_pack["L37"]},
+                         {"Zen Landscape Wallpapers"})
+
     def test_humanize_image_name(self):
         self.assertEqual(
             q.humanize_image_name("champions_r3_landscape_lone-peak-sunrise.jpg"),
