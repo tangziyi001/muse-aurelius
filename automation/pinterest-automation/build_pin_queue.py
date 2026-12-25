@@ -278,6 +278,27 @@ PACKS = {
             "#autumnwallpaper #naturewallpaper #lockscreen"
         ),
     },
+    "S1": {
+        "listing_id": 4648074033,
+        "board": "Zen Surreal Wallpapers",
+        "directory": "s1-surreal-innovation",
+        "file_prefix": "surreal_S1_phone_1170x2532_",
+        "pack_title": "Surreal Wallpapers | Dreamlike Lockscreen Pack",
+        "designs": [
+            "Moon Lantern Boat", "Whale Above the Fields",
+            "Deer Drinking the Moon", "Cat with a Koi Shadow",
+            "Shadow Knocks First", "Moon Stamp", "Tide Delivery",
+            "Vine Slow Mail", "Drying Sunlight", "Sea in the Bed",
+        ],
+        "description": (
+            "One small impossibility, told warmly: clean surreal art "
+            "with no text and quiet sky left open for the clock. This "
+            "design is from the 10-piece Surreal Dreams digital "
+            "wallpaper pack in 4K. Instant download on Etsy. "
+            "#surrealwallpaper #dreamywallpaper #lockscreen "
+            "#phonewallpaper"
+        ),
+    },
 }
 
 CHAMPION_TARGETS = {
