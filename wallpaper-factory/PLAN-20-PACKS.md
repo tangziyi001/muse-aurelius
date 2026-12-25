@@ -1,3 +1,4 @@
+- **wave51 后（2026-12-25）**：lotus 第二十波三变量分组对照（A 基线 0/10 判死 / B 视角 2/12 / C 管线后处理 3/8 最强），75 次生成、五门 30/30，盲赛五组全双 PASS，取 overall 最高 c-v01-c2 入池 → **lotus 10/10 满池、成包 l37 上架 active（listing 4648089701），进度 14/20**。细节见 waves/wave-2026-12-24-51.md。
 # ∞ 模式：20 套壁纸计划（2026-12-24 用户令）
 
 规则：每套 10 张、单一题材、题材互不重合；每张过双盲入池赛 v3.2（同风格 1:4）才入池；满 10 成包 → Etsy 上架（$6.99、13 tags、taxonomy 2078、整图竖版 listing 图）+ **全平台推广（用户 08:51 追加令）**：小红书发帖收 feedback、IG 静态有声 Reel、YouTube Shorts、Pinterest pin（API 过审后；未过审先攒队列）、Reddit 按养号节奏、X/TikTok 号建成后补。每条推广内容挂该包 Etsy 链接；各平台文案只用该平台样本/已验证句库，不原创（见 FLOWCHART.md 文案铁律）。生成只用 Muse image/video，禁 fal。文案只用已验证句库/样本，不原创（见 FLOWCHART.md 文案铁律）。励志题材禁入。
