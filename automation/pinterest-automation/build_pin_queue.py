@@ -2,19 +2,29 @@
 """Build Pinterest queues from live Etsy packs and the champion pools.
 
 The posting queue contains only images that are actually included in a live
-Etsy pack. Champion-pool images are written to a separate HOLD queue because,
-as of the 2026-12-23 Etsy snapshot, they are not contents of the linked live
-packs; posting them as product pins would send buyers to a pack that does not
-contain the pictured design.
+Etsy pack. Champion-pool images are written to a separate HOLD queue because
+they are not contents of the linked live packs; posting them as product pins
+would send buyers to a pack that does not contain the pictured design.
 
 Listing URLs are never synthesized from listing IDs. They are read from the
-Etsy API ``url`` field stored in the daily stats snapshots.
+Etsy API ``url`` field.
+
+Liveness source of truth is the LIVE Etsy API active-listing list, fetched
+at build time (``fetch_live_active_listings`` + ``reconcile_packs_with_live``).
+The daily stats snapshots are NOT a liveness oracle: on 2026-12-25 a stale
+07:49 snapshot showing only 13 active listings caused the S1 Surreal pack
+(live since that morning) to be silently excluded from the pin queue, and
+L37 was dropped from the pending list. Any mismatch between PACKS and the
+live active set — in either direction — is now a hard build error, never a
+silent exclusion. Snapshot extraction remains only as an explicit offline
+fallback (``--source snapshot``).
 """
 import argparse
 import glob
 import json
 import os
 import re
+import sys
 from urllib.parse import urlparse
 
 WORKSPACE = os.path.expanduser("~/workspace")
@@ -363,6 +373,82 @@ def extract_listing_urls(stats_dir, listing_ids):
     return found
 
 
+def fetch_live_active_listings(client=None):
+    """Return {listing_id: url} for every ACTIVE listing, from the live API.
+
+    This is the only sanctioned liveness source for queue building. The
+    Etsy client is imported lazily from ~/workspace/etsy-automation so unit
+    tests can inject a fake client.
+    """
+    if client is None:
+        etsy_dir = os.path.join(WORKSPACE, "etsy-automation")
+        if etsy_dir not in sys.path:
+            sys.path.insert(0, etsy_dir)
+        from client import EtsyClient
+        client = EtsyClient()
+    shop_id = client.get_shop_id()
+    found = {}
+    offset = 0
+    while True:
+        page = client.get_shop_listings(
+            shop_id, state="active", limit=100, offset=offset)
+        results = page.get("results", [])
+        for listing in results:
+            lid = listing.get("listing_id")
+            url = listing.get("url")
+            if lid is None or not url:
+                raise ValueError(
+                    f"Live active listing missing id/url: {listing!r}")
+            validate_listing_url(int(lid), url)
+            found[int(lid)] = url
+        if len(results) < 100:
+            break
+        offset += 100
+    return found
+
+
+def reconcile_packs_with_live(live_urls):
+    """Hard-check PACKS against the live active set; return pack URL dict.
+
+    Raises ValueError on ANY mismatch in either direction. A pack whose
+    listing is not live must fail the build loudly (never be silently
+    dropped, as S1 was on 2026-12-25), and a live listing with no PACKS
+    entry means the queue config is stale and must be updated first.
+    """
+    pack_ids = {cfg["listing_id"] for cfg in PACKS.values()}
+    live_ids = set(live_urls)
+    not_live = pack_ids - live_ids
+    if not_live:
+        by_id = {cfg["listing_id"]: key for key, cfg in PACKS.items()}
+        names = sorted(f"{by_id[i]} ({i})" for i in not_live)
+        raise ValueError(
+            "PACKS listings are not active on Etsy right now: "
+            + ", ".join(names))
+    uncovered = live_ids - pack_ids
+    if uncovered:
+        raise ValueError(
+            "Live Etsy listings have no PACKS entry in build_pin_queue.py; "
+            "add them before building: "
+            + ", ".join(str(i) for i in sorted(uncovered)))
+    return {lid: live_urls[lid] for lid in pack_ids}
+
+
+def load_posted_pack_keys(promo_dir=DEFAULT_PROMO_DIR):
+    """Pack keys already posted, per pinterest-promo/posted_pins.json."""
+    path = os.path.join(promo_dir, "posted_pins.json")
+    if not os.path.isfile(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        record = json.load(f)
+    return set(record.get("packs_posted", {}))
+
+
+def pending_items(posting, posted_pack_keys):
+    """Posting-queue items whose pack has not been posted yet."""
+    return [item for item in posting
+            if item["source_pack"] not in posted_pack_keys]
+
+
 def validate_listing_url(listing_id, url):
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != "www.etsy.com":
@@ -476,22 +562,36 @@ def _write_json(path, data):
 
 
 def build_queues(stats_dir=DEFAULT_STATS_DIR, art_root=DEFAULT_ART_ROOT,
-                 promo_dir=DEFAULT_PROMO_DIR):
-    urls = extract_listing_urls(
-        stats_dir, [cfg["listing_id"] for cfg in PACKS.values()])
+                 promo_dir=DEFAULT_PROMO_DIR, source="live", live_urls=None):
+    if source == "live":
+        if live_urls is None:
+            live_urls = fetch_live_active_listings()
+        urls = reconcile_packs_with_live(live_urls)
+    elif source == "snapshot":
+        urls = extract_listing_urls(
+            stats_dir, [cfg["listing_id"] for cfg in PACKS.values()])
+    else:
+        raise ValueError(f"Unknown queue source: {source}")
     posting = collect_pack_items(art_root, urls)
     champions = collect_champion_items(art_root, urls)
     validate_queue(posting)
     validate_queue(champions)
+    pending = pending_items(posting, load_posted_pack_keys(promo_dir))
+    validate_queue(pending)
     posting_path = os.path.join(promo_dir, "pin_queue_batch1.json")
     champions_path = os.path.join(promo_dir, "pin_queue_champions_hold.json")
+    pending_path = os.path.join(promo_dir, "pin_queue_pending.json")
     _write_json(posting_path, posting)
     _write_json(champions_path, champions)
+    _write_json(pending_path, pending)
     return {
+        "source": source,
         "posting_queue": posting_path,
         "posting_count": len(posting),
         "champions_queue": champions_path,
         "champions_count": len(champions),
+        "pending_queue": pending_path,
+        "pending_count": len(pending),
     }
 
 
@@ -500,8 +600,14 @@ def main():
     parser.add_argument("--stats-dir", default=DEFAULT_STATS_DIR)
     parser.add_argument("--art-root", default=DEFAULT_ART_ROOT)
     parser.add_argument("--promo-dir", default=DEFAULT_PROMO_DIR)
+    parser.add_argument(
+        "--source", choices=("live", "snapshot"), default="live",
+        help="live = reconcile PACKS against the live Etsy API active "
+             "list (default); snapshot = offline fallback from stats "
+             "snapshots (NOT a liveness oracle)")
     args = parser.parse_args()
-    result = build_queues(args.stats_dir, args.art_root, args.promo_dir)
+    result = build_queues(args.stats_dir, args.art_root, args.promo_dir,
+                          source=args.source)
     print(json.dumps(result, indent=1))
     return 0
 
