@@ -65,6 +65,10 @@ PACKS = {
         listing=4647897739, cover=1, mockup=5,
         others=[2, 3, 4, 6, 7, 8, 9],
         title="Crimson Maple", sub="ten crimson silences"),
+    "l37-lotus-champions": dict(
+        listing=4648089701, cover=6, mockup=3,
+        others=[2, 4, 5, 1, 7, 8, 9],
+        title="Lotus Pond", sub="ten quiet blooms"),
     "s1-surreal-innovation": dict(
         listing=4648074033, cover=2, mockup=3,
         others=[1, 4, 5, 7, 8, 9, 10],
