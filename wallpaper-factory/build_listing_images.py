@@ -65,6 +65,11 @@ PACKS = {
         listing=4647897739, cover=1, mockup=5,
         others=[2, 3, 4, 6, 7, 8, 9],
         title="Crimson Maple", sub="ten crimson silences"),
+    "s1-surreal-innovation": dict(
+        listing=4648074033, cover=2, mockup=3,
+        others=[1, 4, 5, 7, 8, 9, 10],
+        title="Surreal Dreams", sub="ten warm impossibilities",
+        format_line="clean designs, no text"),
 }
 
 
@@ -157,7 +162,7 @@ def info_image(pack, cfg):
     lines = [(cfg["title"], ImageFont.truetype(SERIF, 150), 620),
              (cfg["sub"], ImageFont.truetype(SERIF, 72), 810),
              ("10 designs", ImageFont.truetype(SANS, 64), 1080),
-             ("lockscreen + homescreen pairs",
+             (cfg.get("format_line", "lockscreen + homescreen pairs"),
               ImageFont.truetype(SANS, 64), 1200),
              ("4K Ultra HD  ·  2340 x 5064",
               ImageFont.truetype(SANS, 64), 1320),
