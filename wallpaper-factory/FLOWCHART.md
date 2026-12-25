@@ -20,7 +20,7 @@ flowchart TD
     G --> F
     F -->|"满 10 张（只计过入池赛）"| H["Etsy 成包上架<br/>单一主题 $6.99<br/>封面无字满幅整图竖版<br/>锁屏样机只作内页<br/>13 tags / taxonomy 2078"]
     F --> I["静态 Reel 队列<br/>慢推近有声版（动态已停）<br/>音乐烘入免版税曲库<br/>署名逐字对表"]
-    I --> J["IG 每日一条<br/>纽约傍晚发<br/>Comment calm 引导"]
+    I --> J["IG 每日一条<br/>纽约傍晚发<br/>Save this + 具体问题引导"]
     F --> K["小红书 feedback 帖<br/>中文文案 / 壁纸字保持英文<br/>不营收 / 要原图免费发"]
     H --> L["数据回灌<br/>播放/收藏/评论/订单<br/>淘汰原因改下一轮 prompt"]
     J --> L
@@ -37,7 +37,7 @@ flowchart TD
 | 平台 | 风格来源 | 文案口径 |
 |---|---|---|
 | 小红书 | 每日 3 次学习扫描的头部帖原文 | 图集帖；标题=情绪句/引号诗句整句；正文 1–3 行或纯标签（6–12 个）；评论话术只照头部博主置顶评论原文套，样本未抓到前不发引导评论；壁纸包正文可用包内英文短句逐行列出（Reels 同款句子） |
-| Instagram | 自家已验证公式 + IG 头部 | 静态慢推近有声 Reel；caption=壁纸上的英文短句本身；Comment "calm" 公式（let go. 验证过）；音乐署名与烘入曲目逐字对表 |
+| Instagram | 自家已验证公式 + IG 头部 | 静态慢推近有声 Reel；caption 公式（2026-12-25 更新）=钩子句（壁纸上的英文短句）+ Save this + 具体场景 + 具体问题 + Full pack on Etsy — link in bio；hashtag 放首条评论不进 caption；原 Comment "calm" 公式已废止；音乐署名与烘入曲目逐字对表 |
 | Pinterest | Pinterest 头部 pin 标题/描述样本（待 API 线抓取沉淀） | 关键词型标题+描述（与小红书情绪句口径相反，不许混用）；链接直达对应 Etsy 包 |
 | YouTube Shorts | Shorts 头部样本 | 竖版静态有声版同步；标题套 Shorts 头部句式 |
 | TikTok | TikTok 头部样本（账号建成后先学后发） | 未学到样本前不发 |
