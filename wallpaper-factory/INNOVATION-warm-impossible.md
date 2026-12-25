@@ -59,6 +59,23 @@
   - 池文件：innovation-warm-impossible/pool/（每张含标准版 + 提亮版，2340×5064）。赛果全文与逐张分数：waves/innovation-batch03-vine-slow-mail.md、innovation-batch03-drying-sunlight.md、innovation-batch03-sea-in-the-bed.md；比较图：batch-03/board-*.jpg（含 board-winners-vs-lew.jpg）。
   - 附带过线未入池（每概念只取最高一张）：C8-E 9.3、C8-A 9.1、C2-B 9.2、C2-D 9.1、C10-A 9.3、C10-E 9.1，留档 batch-03/raw/。未开产概念（留待扩池/下一包）：C3、C5、C6、C7、C11、C13、C14 与种子 4/5/6（种子 4/5 为月亮母题，受月亮封顶约束未用）。
 
+- batch-04（2026-12-25 晚）：用户改口径（创新线成包计入 20 套、主力补齐）后为下一包 **S2** 开池。取概念库存量 C5 萤火虫检修路灯 / C3 云朵棉被 / C14 太阳下班打卡 / C7 给星星缝纽扣 / C13 雪是天空的标点，共 39 候选（第一轮 29 + 未过线概念第二轮 10）。**入池 4 张，S2 池 4/10**：
+  - innovation-11-firefly-repair-crew（C5-E「萤火虫检修队打开灯杆底座检修仓钻进电线仓抢修」）创意分 9.2
+  - innovation-12-sun-clockout（C14-B「落日正压在打卡机吐出的卡纸上，太阳亲手打卡下班」）创意分 9.1
+  - innovation-13-star-button-mended（C7-E「夜空是带翻领的深蓝大衣，星纽扣在领尖松脱垂下，老人梯子上缝回」）创意分 9.1（贴线，协调端亲验裁定入池、记档）
+  - innovation-14-snow-sentence（C13-R2B「雪逗号在前，铲雪人像光标停在逗号后，铲出的路面是墨迹，孤灯是没写到的句号」）创意分 9.1（第二轮胜出）
+  - 负结果：C3 云朵棉被两轮尽（最佳第二轮 R2B 掀被起床 9.0 平杠未越）——败因收敛为云做薄后滑向薄纱/雾气、云的身份被削弱；第三轮方向留档（R2B 因果链 + 云体中段体积）。C5-D 9.0、C13 第一轮最佳 8.9 均未过线留档 batch-04/raw/。
+  - 全文：innovation-batch04.md；比较图：factory/2026-12-25-innovation-batch04/（board-winners-vs-lew.jpg 等）。概念库存量将尽（仅剩 C6、C11、种子 6 与 C3 第三轮方向），**batch-05 前须先做 concept-study-02 扩库**。
+
+- batch-05（2026-12-25 晚）：先做 **concept-study-02 扩库**（复查 Lew. 近期作：新装置 L15 线描生态栖居；提炼机制 A 未完成态 / B 功能同构 / C 介质第二世界；新增 **D 系列 13 个概念** D1 年轮唱片 / D2 荷叶机场 / D3 候鸟站台 / D4 花朵叫号 / D5 水洼里的夏天 / D6 向日葵幼儿园 / D7 鸟群合唱团 / D8 乌云巴士 / D9 闪电拍照 / D10 松鼠橡子银行 / D11 风筝天钓 / D12 倒影里的鲸 / D13 松果售货机，月亮主角 0 个；全文 innovation-warm-impossible/concept-study-02.md）。取 D1/D2/D4/D6 + 旧库存 C11、C3 第三轮，共 35 候选（30 + D6 升级轮 5）。**入池 6 张，S2 池满 10/10**：
+  - innovation-15-tree-rings-record（D1-B「倒木断面如立起的唱片，啄木鸟在顶缘如唱针落下」）创意分 9.2
+  - innovation-16-lotus-airport（D2-A「雨滴排队降落在荷叶上，青蛙在邻叶看它们着陆」）创意分 9.1
+  - innovation-17-flower-queue（D4-A「一朵郁金香先开了，一整排花苞在残雪里排队等被叫到」）创意分 9.1
+  - innovation-18-haircut-trees（C11-B「柳树梳着中分，旁边小树顶着爆炸头，在墙边排队等理发」）创意分 9.1
+  - innovation-19-cloud-quilt（C3-R3B「云盖在小屋上当被子，被角掀起一角、阳光漏进去」）创意分 9.2——C3 三轮终落地（死因薄纱化/棉花糖化均未复现）
+  - innovation-20-sunflower-kindergarten（D6-R2C「葵花排排坐朝着落日老师，一朵小个子在队列里垂头打瞌睡」）创意分 9.1（第二轮机制升级胜出：行列 + 半高幼花双信号）
+  - 全文：innovation-batch05.md；比较图：factory/2026-12-25-innovation-batch05/（含 board-winners-vs-lew.jpg）。未开产留库：D3/D5/D7/D8/D9/D10/D11/D12/D13 + C6（压库）、种子 6（母题直拍不开产，已注理由）。**S2 满池可成包（沿 S1 流程，上架/发布前交用户过目）。**
+
 ## S1 成包上架（2026-12-25，用户拍板）
 - 创新池首包 **S1** 已成包并上架 Etsy：listing **4648074033** — https://www.etsy.com/listing/4648074033/surreal-wallpaper-pack-dreamlike （Surreal 区 shop_section_id 62225491，$6.99，13 tags，taxonomy 2078，materials 三件套；发布后回读验证：state=active、section=Surreal、图片 10、数字文件 2 zip 全对）。
 - 组包：包目录 ~/workspace/instagram-setup/wallpaper-art/s1-surreal-innovation/（build_pack_s1.py、publish_s1.py、pack-manifest.json）。10 张无字版 2340×5064 JPG + 1170×2532 版；版本规则 = 标准版平均亮度 <50 时用提亮版（01/03/05/06 用提亮版，其余标准版；02 两版文件相同）。交付 zip 拆 2 份（part1/part2，各约 13MB，q88）。封面 = 02 whale-shadow-fields（包内最亮 112.5，封面画布均亮 98.9）。
