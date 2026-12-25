@@ -166,6 +166,24 @@ class BuildPinQueueTests(unittest.TestCase):
         self.assertEqual({i["board"] for i in by_pack["L37"]},
                          {"Zen Landscape Wallpapers"})
 
+    def test_titles_carry_iphone_wallpaper_core_term(self):
+        # Regression (2026-12-25): Pinterest learning scan found the head
+        # term is "iPhone Wallpaper" verbatim, while every queued title used
+        # "Phone Wallpaper" and none contained "iPhone" at all. All pack
+        # titles must carry the iPhone core term and stay within 100 chars.
+        urls = self._live_urls()
+        items = q.collect_pack_items("/nonexistent", urls)
+        self.assertEqual(len(items), 150)
+        for item in items:
+            self.assertIn("iPhone Wallpaper", item["title"],
+                          item["listing_key"])
+            self.assertNotIn(
+                " Phone Wallpaper",
+                item["title"].replace("iPhone Wallpaper", ""),
+                item["listing_key"])
+            self.assertLessEqual(len(item["title"]), 100,
+                                 item["listing_key"])
+
     def test_humanize_image_name(self):
         self.assertEqual(
             q.humanize_image_name("champions_r3_landscape_lone-peak-sunrise.jpg"),
