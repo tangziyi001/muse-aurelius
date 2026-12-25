@@ -18,6 +18,20 @@ L37 was dropped from the pending list. Any mismatch between PACKS and the
 live active set — in either direction — is now a hard build error, never a
 silent exclusion. Snapshot extraction remains only as an explicit offline
 fallback (``--source snapshot``).
+
+Description preservation (2026-12-25): pin descriptions in the pending /
+batch queues were rewritten BY HAND, per image, to the Banula three-part
+formula (handwritten scene sentence + use sentence + full-pack CTA with the
+real listing URL). A rebuild must NEVER regenerate over them:
+``load_existing_descriptions`` indexes the descriptions already on disk in
+``pin_queue_pending.json`` / ``pin_queue_batch1.json`` by (pack, image) and
+``apply_preserved_descriptions`` restores them onto the rebuilt items.
+Only genuinely new items (no on-disk counterpart) get a description from
+``build_fresh_description`` — and that is a SKELETON, not a finished
+description: its scene slot is an explicit TODO marker, and every such item
+is listed under ``needs_handwritten_scene`` in the build result so a human
+writes the scene sentence before the pin is posted. A template sentence
+must never pose as a per-image description.
 """
 import argparse
 import glob
@@ -346,6 +360,122 @@ REQUIRED_FIELDS = {
     "link", "alt_text", "board",
 }
 
+# Display name used in the full-pack CTA of a fresh description skeleton
+# ("Tap to explore the full <name> wallpaper pack on Etsy: <url>"). These
+# match the names used in the 2026-12-25 handwritten rewrite; they do NOT
+# derive mechanically from pack_title (e.g. L30 is "Winter Snow", not
+# "Snow"), so they are pinned here explicitly.
+CTA_PACK_NAMES = {
+    "L23": "Zen Minimal",
+    "L24": "Zen Animal",
+    "L25": "Zen Landscape",
+    "L27": "Zen Animal Vol. 2",
+    "L28": "Zen Landscape Vol. 2",
+    "L29": "Illustrated Animal",
+    "L30": "Winter Snow",
+    "L31": "Zen Minimal",
+    "L32": "Sunset",
+    "L33": "Lavender Fields",
+    "L34": "Bamboo Grove",
+    "L35": "Golden Ginkgo",
+    "L36": "Crimson Maple",
+    "L37": "Pink Lotus",
+    "S1": "Surreal Dreams",
+}
+
+# Scene slot of a fresh description skeleton. The marker is deliberately
+# unmissable: a skeleton description must never be mistaken for (or posted
+# as) a finished per-image description.
+SCENE_TODO_MARKER = (
+    "[TODO-HANDWRITTEN-SCENE: write the scene sentence for THIS exact "
+    "image (subject + light + mood) before this pin is posted]"
+)
+
+# Use-sentence slot of the Banula three-part formula, cycled by design
+# index. Wording is taken from the 2026-12-25 handwritten rewrite.
+USE_SENTENCE_VARIANTS = (
+    "Perfect for a calm iPhone lock screen and a deep breath every time "
+    "you unlock",
+    "Perfect for a serene iPhone lock screen and home screen, and a "
+    "softer start to the day",
+    "Perfect for a peaceful iPhone lock screen, made for slowing down "
+    "and finding focus",
+)
+
+# On-disk queue files whose descriptions are preserved across rebuilds.
+PRESERVE_SOURCE_FILES = ("pin_queue_batch1.json", "pin_queue_pending.json")
+
+
+def description_identity(item):
+    """Stable (pack, image) identity used to match queue items across
+    rebuilds. The image basename carries the pack file prefix + design
+    index, so (source_pack, basename) survives title/URL regeneration."""
+    return (item.get("source_pack"),
+            os.path.basename(item.get("image_path", "")))
+
+
+def load_existing_descriptions(promo_dir=DEFAULT_PROMO_DIR):
+    """Index descriptions already on disk by (pack, image) identity.
+
+    Reads the batch file first and the pending file second, so on any
+    conflict the pending queue (the queue of record for posting) wins.
+    Items with an empty description are skipped.
+    """
+    existing = {}
+    for name in PRESERVE_SOURCE_FILES:
+        path = os.path.join(promo_dir, name)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            items = json.load(f)
+        for item in items:
+            description = (item.get("description") or "").strip()
+            if description:
+                existing[description_identity(item)] = description
+    return existing
+
+
+def build_fresh_description(pack_key, cfg, idx, url):
+    """Three-part Banula SKELETON for a genuinely new queue item.
+
+    Part 1 (scene sentence) is the TODO marker — it must be replaced by a
+    handwritten per-image sentence before posting. Part 2 is the rotating
+    use sentence; part 3 is the full-pack CTA carrying the item's real
+    listing URL (never synthesized).
+    """
+    cta_name = CTA_PACK_NAMES.get(pack_key)
+    if cta_name is None:
+        cta_name = re.sub(r"\s+Wallpapers?$", "",
+                          cfg["pack_title"].split("|")[0].strip())
+    use_sentence = USE_SENTENCE_VARIANTS[(idx - 1) % len(USE_SENTENCE_VARIANTS)]
+    description = (
+        f"{SCENE_TODO_MARKER} 🍃 {use_sentence} "
+        f"👉 Tap to explore the full {cta_name} wallpaper pack on Etsy: {url}"
+    )
+    return description[:500]
+
+
+def apply_preserved_descriptions(items, existing):
+    """Restore on-disk descriptions onto rebuilt items, in place.
+
+    An item whose (pack, image) identity has an on-disk description keeps
+    that description verbatim; anything else keeps the description it was
+    built with. Returns how many items were preserved.
+    """
+    preserved = 0
+    for item in items:
+        description = existing.get(description_identity(item))
+        if description and description != item.get("description"):
+            item["description"] = description
+            preserved += 1
+    return preserved
+
+
+def needs_handwritten_scene(items):
+    """listing_keys whose description is still a fresh skeleton."""
+    return [item["listing_key"] for item in items
+            if SCENE_TODO_MARKER in (item.get("description") or "")]
+
 
 def extract_listing_urls(stats_dir, listing_ids):
     """Return the latest Etsy API URL for each requested listing ID."""
@@ -478,7 +608,11 @@ def collect_pack_items(art_root, urls):
                 "listing_id": cfg["listing_id"],
                 "image_path": image_path,
                 "title": title,
-                "description": cfg["description"][:500],
+                # Skeleton only — build_queues restores the on-disk
+                # handwritten description for every item that already
+                # exists in the pending/batch queues.
+                "description": build_fresh_description(
+                    key, cfg, idx, urls[cfg["listing_id"]]),
                 "link": urls[cfg["listing_id"]],
                 "alt_text": f"{design} design from {cfg['pack_title']}"[:500],
                 "board": cfg["board"],
@@ -578,6 +712,12 @@ def build_queues(stats_dir=DEFAULT_STATS_DIR, art_root=DEFAULT_ART_ROOT,
         raise ValueError(f"Unknown queue source: {source}")
     posting = collect_pack_items(art_root, urls)
     champions = collect_champion_items(art_root, urls)
+    # Preserve handwritten descriptions already on disk (see module
+    # docstring): only items with no on-disk counterpart keep the fresh
+    # skeleton, and those are reported in needs_handwritten_scene.
+    existing = load_existing_descriptions(promo_dir)
+    preserved = apply_preserved_descriptions(posting, existing)
+    preserved += apply_preserved_descriptions(champions, existing)
     validate_queue(posting)
     validate_queue(champions)
     pending = pending_items(posting, load_posted_pack_keys(promo_dir))
@@ -596,6 +736,8 @@ def build_queues(stats_dir=DEFAULT_STATS_DIR, art_root=DEFAULT_ART_ROOT,
         "champions_count": len(champions),
         "pending_queue": pending_path,
         "pending_count": len(pending),
+        "preserved_descriptions": preserved,
+        "needs_handwritten_scene": needs_handwritten_scene(pending),
     }
 
 
