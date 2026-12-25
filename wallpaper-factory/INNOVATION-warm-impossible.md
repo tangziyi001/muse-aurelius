@@ -58,3 +58,9 @@
   - innovation-10-sea-in-the-bed（C10-B「床单褶皱是微缩的海，纸船顺着褶皱的浪冲下来，床头灯是灯塔」）创意分 9.4
   - 池文件：innovation-warm-impossible/pool/（每张含标准版 + 提亮版，2340×5064）。赛果全文与逐张分数：waves/innovation-batch03-vine-slow-mail.md、innovation-batch03-drying-sunlight.md、innovation-batch03-sea-in-the-bed.md；比较图：batch-03/board-*.jpg（含 board-winners-vs-lew.jpg）。
   - 附带过线未入池（每概念只取最高一张）：C8-E 9.3、C8-A 9.1、C2-B 9.2、C2-D 9.1、C10-A 9.3、C10-E 9.1，留档 batch-03/raw/。未开产概念（留待扩池/下一包）：C3、C5、C6、C7、C11、C13、C14 与种子 4/5/6（种子 4/5 为月亮母题，受月亮封顶约束未用）。
+
+## S1 成包上架（2026-12-25，用户拍板）
+- 创新池首包 **S1** 已成包并上架 Etsy：listing **4648074033** — https://www.etsy.com/listing/4648074033/surreal-wallpaper-pack-dreamlike （Surreal 区 shop_section_id 62225491，$6.99，13 tags，taxonomy 2078，materials 三件套；发布后回读验证：state=active、section=Surreal、图片 10、数字文件 2 zip 全对）。
+- 组包：包目录 ~/workspace/instagram-setup/wallpaper-art/s1-surreal-innovation/（build_pack_s1.py、publish_s1.py、pack-manifest.json）。10 张无字版 2340×5064 JPG + 1170×2532 版；版本规则 = 标准版平均亮度 <50 时用提亮版（01/03/05/06 用提亮版，其余标准版；02 两版文件相同）。交付 zip 拆 2 份（part1/part2，各约 13MB，q88）。封面 = 02 whale-shadow-fields（包内最亮 112.5，封面画布均亮 98.9）。
+- 推广入队：Pinterest 已入队 10 pin（pin_queue_batch1.json 共 140 条，board = Zen Surreal Wallpapers，首发时需在账号上先建该 board）；小红书 rednote-post.md 已登记为**待文案**（超现实题材暂无已核头部样本，按文案铁律不自编，样本到位后补文案再入发帖队列）；IG Reel / YouTube Shorts 登记为已上架待产 Reel（视频未渲染，见包内 rednote-post.md 推广待办）。
+- 网盘：**待补** — zip 已备（wallpaper-factory/netdisk/ZenPixelWalls-S1-lockscreen.zip，10 张 1170×2532），需云浏览器上传百度网盘 /ZenPixelWalls 并建永久分享后回填 netdisk-links.md（本 agent 无浏览器通道，未执行）。
