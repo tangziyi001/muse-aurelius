@@ -54,7 +54,7 @@ class BuildPinQueueTests(unittest.TestCase):
         # Extended again 2026-12-25 (S1): the innovation-line Surreal pack
         # joined as a 14th live pack with its own board.
         expected = {"L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31",
-                    "L32", "L33", "L34", "L35", "L36", "S1"}
+                    "L32", "L33", "L34", "L35", "L36", "L37", "S1"}
         self.assertEqual(set(q.PACKS), expected)
         ids = [cfg["listing_id"] for cfg in q.PACKS.values()]
         self.assertEqual(len(ids), len(set(ids)))
@@ -64,7 +64,7 @@ class BuildPinQueueTests(unittest.TestCase):
                 f"https://www.etsy.com/listing/{cfg['listing_id']}/x"
                 for cfg in q.PACKS.values()}
         items = q.collect_pack_items("/nonexistent", urls)
-        self.assertEqual(len(items), 140)
+        self.assertEqual(len(items), 150)
         boards = {"Zen Minimal Wallpapers", "Zen Animal Wallpapers",
                   "Zen Landscape Wallpapers", "Zen Surreal Wallpapers"}
         for item in items:
@@ -80,6 +80,7 @@ class BuildPinQueueTests(unittest.TestCase):
         self.assertEqual(by_pack["L23"], {"Zen Minimal Wallpapers"})
         self.assertEqual(by_pack["L31"], {"Zen Minimal Wallpapers"})
         self.assertEqual(by_pack["S1"], {"Zen Surreal Wallpapers"})
+        self.assertEqual(by_pack["L37"], {"Zen Landscape Wallpapers"})
         per_pack = {}
         for item in items:
             per_pack[item["source_pack"]] = per_pack.get(item["source_pack"], 0) + 1
