@@ -278,6 +278,28 @@ PACKS = {
             "#autumnwallpaper #naturewallpaper #lockscreen"
         ),
     },
+    "L37": {
+        "listing_id": 4648089701,
+        "board": "Zen Landscape Wallpapers",
+        "directory": "l37-lotus-champions",
+        "file_prefix": "lotus_L37_phone-lockscreen_1170x2532_",
+        "pack_title": "Lotus Wallpapers | Pink Lotus Lockscreen Pack",
+        "designs": [
+            "Beholding At Ease", "All Things Mind Only",
+            "Seeing Aggregates Empty", "Look At It Thus",
+            "No Wisdom No Attainment", "Far From Delusions",
+            "Original Face", "Beyond Words", "All Returns To One",
+            "Seeing One's Nature",
+        ],
+        "description": (
+            "A pink lotus bloom half-hidden behind broad leaves on a calm "
+            "mist-toned pond, with clean water above for the clock. This "
+            "design is from the 10-piece Lotus digital wallpaper pack, "
+            "with matching lock-screen and clean home-screen versions "
+            "in 4K. Instant download on Etsy. #lotuswallpaper "
+            "#flowerwallpaper #naturewallpaper #lockscreen"
+        ),
+    },
     "S1": {
         "listing_id": 4648074033,
         "board": "Zen Surreal Wallpapers",
