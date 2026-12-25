@@ -468,7 +468,11 @@ def collect_pack_items(art_root, urls):
         root = os.path.join(art_root, cfg["directory"])
         for idx, design in enumerate(cfg["designs"], start=1):
             image_path = os.path.join(root, f"{cfg['file_prefix']}{idx:02d}.jpg")
-            title = _clean_title(f"{design} Phone Wallpaper | {cfg['pack_title']}")
+            # Core search term is "iPhone Wallpaper" (not "Phone Wallpaper"):
+            # 2026-12-25 Pinterest learning scan found `iphone wallpaper` is
+            # the cleanest-intent head term and head pins carry it verbatim,
+            # while none of our queued titles contained "iPhone" at all.
+            title = _clean_title(f"{design} iPhone Wallpaper | {cfg['pack_title']}")
             items.append({
                 "listing_key": f"{key}-{idx:02d}",
                 "listing_id": cfg["listing_id"],
@@ -507,7 +511,7 @@ def collect_champion_items(art_root, urls):
                 "listing_id": cfg["listing_id"],
                 "image_path": image_path,
                 "title": _clean_title(
-                    f"{design} Phone Wallpaper | ZenPixelWalls Champion Pool"),
+                    f"{design} iPhone Wallpaper | ZenPixelWalls Champion Pool"),
                 "description": (
                     "Champion-pool preview from ZenPixelWalls. This image is "
                     "not yet a contents item in the linked live Etsy pack, so "
