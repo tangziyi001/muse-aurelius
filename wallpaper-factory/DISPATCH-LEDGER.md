@@ -29,7 +29,18 @@
 | wave189 | greenery | watchdog | 已结算 | +5，10/10 满池（双 PASS 7、超额 c28/c32 待父级裁）；双盲面板均无效、终局规则采纳原始面板；CAL #35 |
 | wave190 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #36；c19 margin −0.32（头部高带 9.01–9.04） |
 | wave191 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #37；c11 margin +0.11（头部 8.62） |
-| holdout-greenery | greenery | watchdog | 在跑 | 全池10张 holdout 复测（wave189 双面板无效、adopt=original 结算，成包前必经）；c28/c32 作替补 |
+| holdout-greenery | greenery | watchdog | 已结算 | holdout 复测结算：双 PASS 0/10（全死 margin）、替补 c28/c32 亦不过、不具备成包资格；头部消耗 12→13 |
 | wave192 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #38；c18/c24 margin −0.09（头部 8.91） |
-| wave193 | ocean | watchdog | 在跑 | 同格重抽×24；CAL #39 |
-| holdout-greenery-run | greenery | watchdog | 在跑 | holdout 头部组已落盘（refs-2026-12-27-greenery-holdout），按已核备规程开赛 |
+| wave193 | ocean | watchdog | 已结算 | 同格重抽×24；CAL #39；入池 +0、池 6/10 |
+| holdout-greenery-run | greenery | watchdog | 已结算 | 同 holdout-greenery 结算：面板积累模式有效、双 PASS 0/10、未成包；报告 waves/holdout-greenery-2026-12-27.md |
+| wave194 | greenery | watchdog | 已结算 | +4 赛内双PASS（c07/c02/c20/c30），holdout未复测、入池≠成包资格；复测合格水位仍0/10；CAL #40；c06 margin +0.46 差0.04 |
+| wave195 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #41；c06 margin −0.15（头部 8.89） |
+| wave196 | greenery | watchdog | 已结算 | +0（双PASS 0/12）；雨后×28/单叶×4；CAL #42；c11 margin +0.43 差0.07（头部 8.76 中带）；续行结算零重生成；blind 预填名单开赛前更正 |
+| wave197 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #43；c23 margin −0.12（头部 8.91）；ai_gap 超限 4/10 单列触发 |
+| wave198 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #44；c15 margin −0.21（头部 8.92 高带）；ai_gap 超限 2/11 续记账 |
+| wave199 | greenery | watchdog | 已结算 | +0（双PASS 0/16）；雨后×28/单叶×4；CAL #45；c01 margin +0.42 差0.08（头部 8.71 低中带）；入赛 16 历波最高 |
+| wave200 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #46；c16/c23 margin +0.07 并列（头部 8.69 低带）；ai_gap 超限 1/6 续记账 |
+| wave201 | greenery | watchdog | 已结算 | +6 赛内双PASS（c01/c03/c04/c08/c13/c14），holdout未复测、入池≠成包资格；复测合格水位仍0/10；CAL #47；c20 margin +0.37 差0.13 |
+| wave202 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #48；c10 margin −0.18（头部 8.97 高带）；ai_gap 超限 1/13 续记账 |
+| holdout-greenery-2 | greenery | watchdog | 在跑 | 未复测赛内入池满 10（wave194×4+wave201×6）触发 holdout 复测：先抓全新 holdout 头部组、再复测 10 张；绿植生产暂挂本复测结果（具体待裁事项，非模糊挂起） |
+| wave203 | ocean | watchdog | 在跑 | 同格重抽续行（wave202 §七口径）；CAL #49；ai_gap 只记账 |
