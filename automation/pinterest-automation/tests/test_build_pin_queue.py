@@ -53,8 +53,12 @@ class BuildPinQueueTests(unittest.TestCase):
         # board sat empty because items had no board assignment at all).
         # Extended again 2026-12-25 (S1): the innovation-line Surreal pack
         # joined as a 14th live pack with its own board.
+        # Extended 2026-12-26 (L38): the Mist Forest pack went live that
+        # morning and its items were hand-added to the on-disk queues
+        # before PACKS knew it — a rebuild would have failed the live
+        # reconcile (or dropped the pack). PACKS now covers all 16.
         expected = {"L23", "L24", "L25", "L27", "L28", "L29", "L30", "L31",
-                    "L32", "L33", "L34", "L35", "L36", "L37", "S1"}
+                    "L32", "L33", "L34", "L35", "L36", "L37", "L38", "S1"}
         self.assertEqual(set(q.PACKS), expected)
         ids = [cfg["listing_id"] for cfg in q.PACKS.values()]
         self.assertEqual(len(ids), len(set(ids)))
@@ -64,7 +68,7 @@ class BuildPinQueueTests(unittest.TestCase):
                 f"https://www.etsy.com/listing/{cfg['listing_id']}/x"
                 for cfg in q.PACKS.values()}
         items = q.collect_pack_items("/nonexistent", urls)
-        self.assertEqual(len(items), 150)
+        self.assertEqual(len(items), 160)
         boards = {"Zen Minimal Wallpapers", "Zen Animal Wallpapers",
                   "Zen Landscape Wallpapers", "Zen Surreal Wallpapers"}
         for item in items:
@@ -77,6 +81,7 @@ class BuildPinQueueTests(unittest.TestCase):
         for pack in ("L24", "L27", "L29"):
             self.assertEqual(by_pack[pack], {"Zen Animal Wallpapers"}, pack)
         self.assertEqual(by_pack["L28"], {"Zen Landscape Wallpapers"})
+        self.assertEqual(by_pack["L38"], {"Zen Landscape Wallpapers"})
         self.assertEqual(by_pack["L23"], {"Zen Minimal Wallpapers"})
         self.assertEqual(by_pack["L31"], {"Zen Minimal Wallpapers"})
         self.assertEqual(by_pack["S1"], {"Zen Surreal Wallpapers"})
@@ -94,7 +99,7 @@ class BuildPinQueueTests(unittest.TestCase):
 
     def test_reconcile_accepts_exact_live_set(self):
         urls = q.reconcile_packs_with_live(self._live_urls())
-        self.assertEqual(len(urls), 15)
+        self.assertEqual(len(urls), 16)
 
     def test_reconcile_fails_loudly_when_pack_missing_from_live(self):
         # Regression (2026-12-25): a stale stats snapshot showing only 13
@@ -144,22 +149,23 @@ class BuildPinQueueTests(unittest.TestCase):
         self.assertTrue(all(c[0] == "active" for c in client.calls))
         self.assertEqual([c[2] for c in client.calls], [0, 100])
 
-    def test_pending_queue_is_120_after_three_posted_packs(self):
+    def test_pending_queue_is_130_after_three_posted_packs(self):
         # Regression (2026-12-25): the day's run reported a 100-pin pending
         # list that omitted L37 entirely and excluded S1 on stale-snapshot
         # grounds. With L23/L24/L32 posted, pending must be the other
-        # 12 packs x 10 = 120 pins, S1 and L37 included, boards intact.
+        # packs x 10 pins, S1 and L37 included, boards intact.
+        # Extended 2026-12-26: L38 joined PACKS, so 13 packs x 10 = 130.
         urls = self._live_urls()
         items = q.collect_pack_items("/nonexistent", urls)
         pending = q.pending_items(items, {"L23", "L24", "L32"})
-        self.assertEqual(len(pending), 120)
+        self.assertEqual(len(pending), 130)
         by_pack = {}
         for item in pending:
             by_pack.setdefault(item["source_pack"], []).append(item)
         self.assertEqual(
             set(by_pack),
             {"L25", "L27", "L28", "L29", "L30", "L31", "L33", "L34",
-             "L35", "L36", "L37", "S1"})
+             "L35", "L36", "L37", "L38", "S1"})
         self.assertTrue(all(len(v) == 10 for v in by_pack.values()))
         self.assertEqual({i["board"] for i in by_pack["S1"]},
                          {"Zen Surreal Wallpapers"})
@@ -173,7 +179,7 @@ class BuildPinQueueTests(unittest.TestCase):
         # titles must carry the iPhone core term and stay within 100 chars.
         urls = self._live_urls()
         items = q.collect_pack_items("/nonexistent", urls)
-        self.assertEqual(len(items), 150)
+        self.assertEqual(len(items), 160)
         for item in items:
             self.assertIn("iPhone Wallpaper", item["title"],
                           item["listing_key"])
@@ -183,6 +189,19 @@ class BuildPinQueueTests(unittest.TestCase):
                 item["listing_key"])
             self.assertLessEqual(len(item["title"]), 100,
                                  item["listing_key"])
+
+    def test_clean_title_truncates_on_word_boundary(self):
+        # Regression (2026-12-26): L38's two longest design names push the
+        # generated title past 100 chars; the old hard [:100] cut left it
+        # ending mid-word ("...Lockscreen P"). Titles must stay <=100 and
+        # end on a whole word.
+        title = q._clean_title(
+            "Originally, Not A Single Thing iPhone Wallpaper | "
+            "Mist Forest Wallpapers | Misty Forest Lockscreen Pack")
+        self.assertLessEqual(len(title), 100)
+        self.assertTrue(title.endswith("Lockscreen"), title)
+        short = q._clean_title("Short  Title")
+        self.assertEqual(short, "Short Title")
 
     def test_humanize_image_name(self):
         self.assertEqual(
