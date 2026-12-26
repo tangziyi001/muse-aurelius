@@ -96,9 +96,11 @@ class FreshSkeletonTests(unittest.TestCase):
         # Part 2: a use sentence with the iPhone lock screen slot.
         self.assertIn("iPhone lock screen", desc)
         self.assertIn("🍃", desc)
-        # Part 3: full-pack CTA ending with the item's own real listing URL.
+        # Part 3: full-pack CTA carrying the item's own real listing URL,
+        # followed by the hashtag tail (third form, 2026-12-26).
         self.assertIn("👉 Tap to explore the full", desc)
-        self.assertTrue(desc.endswith(fresh["link"]))
+        self.assertIn(fresh["link"], desc)
+        self.assertGreaterEqual(q.description_hashtag_count(desc), 4)
         self.assertIn(q.CTA_PACK_NAMES[fresh["source_pack"]], desc)
         # Flagged as needing a handwritten scene sentence.
         self.assertEqual(q.needs_handwritten_scene([fresh]),
@@ -115,7 +117,9 @@ class FreshSkeletonTests(unittest.TestCase):
         for item in collect_all():
             self.assertLessEqual(len(item["description"]), 500)
             self.assertIn(q.SCENE_TODO_MARKER, item["description"])
-            self.assertTrue(item["description"].endswith(item["link"]))
+            self.assertIn(item["link"], item["description"])
+            self.assertGreaterEqual(
+                q.description_hashtag_count(item["description"]), 4)
 
     def test_use_sentence_variants_rotate(self):
         cfg = q.PACKS["L25"]
