@@ -324,6 +324,27 @@ PACKS = {
             "#flowerwallpaper #naturewallpaper #lockscreen"
         ),
     },
+    "L38": {
+        "listing_id": 4648652644,
+        "board": "Zen Landscape Wallpapers",
+        "directory": "l38-mistforest-champions",
+        "file_prefix": "mistforest_L38_phone-lockscreen_1170x2532_",
+        "pack_title": "Mist Forest Wallpapers | Misty Forest Lockscreen Pack",
+        "designs": [
+            "All Things Are Impermanent", "Dwell Nowhere",
+            "No Hindrance In The Mind", "Form Is Emptiness",
+            "Not Born, Not Destroyed", "A Dream, A Bubble",
+            "A Flower, A World", "Originally, Not A Single Thing",
+            "The Ordinary Mind Is The Way", "Go Drink Tea",
+        ],
+        "description": (
+            "A quiet misty forest over still water with clean space for "
+            "the clock. This design is from the 10-piece Mist Forest "
+            "digital wallpaper pack, with matching lock-screen and clean "
+            "home-screen versions in 4K. Instant download on Etsy. "
+            "#forestwallpaper #mistyforest #naturewallpaper #lockscreen"
+        ),
+    },
     "S1": {
         "listing_id": 4648074033,
         "board": "Zen Surreal Wallpapers",
@@ -380,6 +401,7 @@ CTA_PACK_NAMES = {
     "L35": "Golden Ginkgo",
     "L36": "Crimson Maple",
     "L37": "Pink Lotus",
+    "L38": "Mist Forest",
     "S1": "Surreal Dreams",
 }
 
@@ -401,6 +423,139 @@ USE_SENTENCE_VARIANTS = (
     "Perfect for a peaceful iPhone lock screen, made for slowing down "
     "and finding focus",
 )
+
+# Hashtag tails (2026-12-26, Pinterest learning scan — head-pin SEO third
+# form): a finished description is scene sentence + full-pack CTA, then a
+# tail of 4-8 topic hashtags (e.g. "#sunset #ocean #wallpaper",
+# "#phonewallpaper"). Tails are per-pack topic sets — never one global
+# string for the whole queue — plus one design-specific tag derived from
+# the design name. (L38's tail set was pinned here on 2026-12-26 before
+# its PACKS entry existed, because its items already sat in the on-disk
+# queues; the PACKS entry followed the same day.)
+PACK_HASHTAGS = {
+    "L23": ["#zenwallpaper", "#minimalwallpaper", "#phonewallpaper",
+            "#lockscreen", "#calmaesthetic", "#minimalism"],
+    "L24": ["#animalwallpaper", "#cutewallpaper", "#phonewallpaper",
+            "#lockscreen", "#zenwallpaper", "#kawaiiwallpaper"],
+    "L25": ["#landscapewallpaper", "#naturewallpaper", "#phonewallpaper",
+            "#lockscreen", "#mountainwallpaper", "#zenwallpaper"],
+    "L27": ["#animalwallpaper", "#phonewallpaper", "#lockscreen",
+            "#cutewallpaper", "#zenanimals", "#minimalwallpaper"],
+    "L28": ["#landscapewallpaper", "#naturewallpaper", "#phonewallpaper",
+            "#lockscreen", "#scenicwallpaper", "#zenwallpaper"],
+    "L29": ["#illustratedwallpaper", "#animalwallpaper", "#phonewallpaper",
+            "#lockscreen", "#cutewallpaper", "#watercolorart"],
+    "L30": ["#winterwallpaper", "#snowwallpaper", "#phonewallpaper",
+            "#lockscreen", "#naturewallpaper", "#winteraesthetic"],
+    "L31": ["#zenwallpaper", "#minimalwallpaper", "#phonewallpaper",
+            "#lockscreen", "#calmaesthetic", "#zenspace"],
+    "L32": ["#sunset", "#sunsetwallpaper", "#ocean", "#phonewallpaper",
+            "#lockscreen", "#naturewallpaper"],
+    "L33": ["#lavender", "#lavenderfields", "#purplewallpaper",
+            "#phonewallpaper", "#lockscreen", "#naturewallpaper"],
+    "L34": ["#bamboo", "#bambooforest", "#greenwallpaper",
+            "#phonewallpaper", "#lockscreen", "#naturewallpaper"],
+    "L35": ["#ginkgo", "#autumnwallpaper", "#fallwallpaper",
+            "#phonewallpaper", "#lockscreen", "#naturewallpaper"],
+    "L36": ["#maple", "#autumnwallpaper", "#fallleaves",
+            "#phonewallpaper", "#lockscreen", "#naturewallpaper"],
+    "L37": ["#lotus", "#lotusflower", "#flowerwallpaper",
+            "#phonewallpaper", "#lockscreen", "#zenwallpaper"],
+    "L38": ["#forest", "#mistyforest", "#foggyforest", "#phonewallpaper",
+            "#lockscreen", "#naturewallpaper"],
+    "S1": ["#surrealwallpaper", "#dreamywallpaper", "#surrealart",
+           "#phonewallpaper", "#lockscreen", "#fantasywallpaper"],
+}
+
+GENERIC_HASHTAGS = ["#phonewallpaper", "#lockscreen", "#wallpaper",
+                    "#naturewallpaper"]
+
+_DESIGN_STOPWORDS = {
+    "a", "an", "the", "and", "of", "in", "on", "at", "with", "above",
+    "under", "over", "to", "by", "from", "into", "onto", "ii", "iii",
+    "vol",
+}
+
+# A design name whose FIRST content word is one of these is a phrase or
+# sentence (sutra lines like "All Returns To One", "Go Drink Tea",
+# "Seeing One's Nature"), not a noun phrase — sliding into the name
+# produces junk tags (#allreturns, #godrink), so no design tag is
+# derived at all and the pack set alone carries the tail.
+_DESIGN_PHRASE_STARTERS = {
+    "all", "go", "see", "seeing", "be", "is", "are", "no", "beyond",
+    "far", "let", "this", "one", "look", "beholding",
+}
+
+_HASHTAG_RE = re.compile(r"#\w+")
+
+
+def design_hashtag(design_name):
+    """One design-specific hashtag from a design name, e.g.
+    "Snowy Lake and Pines" -> "#snowylake", "Volcano" -> "#volcano",
+    "Deer by Birch Trees" -> "#deerbirch". Returns None for
+    phrase/sentence names (see _DESIGN_PHRASE_STARTERS) and for names
+    with no usable content word."""
+    words = [w.lower() for w in re.findall(r"[A-Za-z]+", design_name or "")
+             if w.lower() not in _DESIGN_STOPWORDS]
+    if not words or words[0] in _DESIGN_PHRASE_STARTERS:
+        return None
+    return "#" + "".join(words[:2])
+
+
+def hashtag_tail(pack_key, design_name=None):
+    """The 4-8 hashtag tail for one pin, as a leading-space string.
+
+    Per-pack topic set plus the design-specific tag (inserted second,
+    deduped). Packs without a pinned set fall back to the generic tail.
+    """
+    tags = list(PACK_HASHTAGS.get(pack_key, GENERIC_HASHTAGS))
+    extra = design_hashtag(design_name)
+    if extra and extra not in tags:
+        tags.insert(1, extra)
+    tags = tags[:8]
+    if len(tags) < 4:  # defensive: the third form requires 4-8
+        for tag in GENERIC_HASHTAGS:
+            if tag not in tags:
+                tags.append(tag)
+            if len(tags) >= 4:
+                break
+    return " " + " ".join(tags)
+
+
+def description_hashtag_count(description):
+    """Hashtags in the trailing hashtag run of a description (0 when the
+    description does not end with hashtags)."""
+    tail = (description or "").rstrip()
+    count = 0
+    while tail:
+        parts = tail.rsplit(" ", 1)
+        last = parts[-1]
+        if _HASHTAG_RE.fullmatch(last):
+            count += 1
+            tail = parts[0] if len(parts) == 2 else ""
+        else:
+            break
+    return count
+
+
+def append_hashtag_tail(description, pack_key, design_name=None):
+    """Append the hashtag tail to a finished description (idempotent).
+
+    A description that already ends with >=4 hashtags is returned
+    unchanged. Raises ValueError if the result would exceed the 500-char
+    pin limit, so a migration fails loudly instead of breaking queue
+    validation on the next rebuild.
+    """
+    description = (description or "").rstrip()
+    if description_hashtag_count(description) >= 4:
+        return description
+    result = description + hashtag_tail(pack_key, design_name)
+    if len(result) > 500:
+        raise ValueError(
+            f"Description would exceed 500 chars for {pack_key}: "
+            f"{len(result)}")
+    return result
+
 
 # On-disk queue files whose descriptions are preserved across rebuilds.
 PRESERVE_SOURCE_FILES = ("pin_queue_batch1.json", "pin_queue_pending.json")
@@ -448,10 +603,14 @@ def build_fresh_description(pack_key, cfg, idx, url):
         cta_name = re.sub(r"\s+Wallpapers?$", "",
                           cfg["pack_title"].split("|")[0].strip())
     use_sentence = USE_SENTENCE_VARIANTS[(idx - 1) % len(USE_SENTENCE_VARIANTS)]
+    designs = cfg.get("designs") or []
+    design_name = designs[idx - 1] if 0 < idx <= len(designs) else None
     description = (
         f"{SCENE_TODO_MARKER} 🍃 {use_sentence} "
         f"👉 Tap to explore the full {cta_name} wallpaper pack on Etsy: {url}"
     )
+    # Third form: hashtag tail AFTER the full-pack CTA.
+    description += hashtag_tail(pack_key, design_name)
     return description[:500]
 
 
@@ -589,7 +748,17 @@ def validate_listing_url(listing_id, url):
 
 
 def _clean_title(text):
-    return re.sub(r"\s+", " ", text).strip()[:100]
+    # Titles are capped at 100 chars (Pinterest limit, enforced by
+    # validate_queue). Truncate on a word boundary: a hard [:100] cut
+    # left L38-08/L38-09 ending mid-word ("...Lockscreen P") on the
+    # 2026-12-26 rebuild, the first pack whose titles overflow.
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= 100:
+        return text
+    cut = text[:100]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" |")
 
 
 def collect_pack_items(art_root, urls):
