@@ -15,3 +15,8 @@
 | L34 竹林 | https://pan.baidu.com/s/1CV0RSMl1hvh1PYoh7eGDZQ | 39d7 | 10 个文件、永久有效 ✓（上传重名副本已移回收站） |
 | L35 银杏 | https://pan.baidu.com/s/1rpW-4NKeElwm0QbjnFO6_A | 8s7t | 10 个文件、永久有效 ✓ |
 | L36 枫叶 | https://pan.baidu.com/s/1JMVuhKlM2DQ5F5o3ZtbF4w | vcdz | 10 个文件、永久有效 ✓ |
+| L37 荷花 | https://pan.baidu.com/s/1AHIztU-QS09o2mIJKZzfpg | gavn | 10 个文件、永久有效 ✓ |
+| S1 创新 Surreal | https://pan.baidu.com/s/1hwLAtavi3YMRB1L9ruh4Lg | hwa3 | 10 个文件、永久有效 ✓ |
+
+15/15 全部完成（2026-12-26 10:21 CST）。
+| L38 雾林 | https://pan.baidu.com/s/10b4rRRfUdFQxVj9RRafm9A | nk9v | 10 个文件、永久有效 ✓（新包，2026-12-26 上架后补建） |
