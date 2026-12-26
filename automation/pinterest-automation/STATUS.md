@@ -252,3 +252,9 @@ Etsy 店铺场景可用：
 - 邮箱已确认（用户提供确认码完成）。
 - 开发者 app 已建：**ZenPixelWalls Pin Poster，App ID 1661085**（原名 auto-poster 被全平台占用）；状态 **Trial access pending**，等 Pinterest 审核邮件。过审后：加 Redirect URI https://localhost:8765/callback、确认 Secret、OAuth 拿 boards/pins 写权限，再发 pin_queue_batch1。
 - 网站 claim 已提交但标记加不到 etsy.com，预计失败，等结果邮件。
+
+## 2026-12-26 主体闸 hold（用户铁律：C 类无主体图禁发）
+- 已从 pin_queue_batch1.json（150→147）与 pin_queue_pending.json（120→117）移出 3 条 C 类：**L27-08**（点状鹿）、**L27-09**（雪原点状狐）、**L30-06**（纯渐变天空+冰面纹理、无焦点主体）。完整记录（含 hold_reason）存 `~/workspace/pinterest-promo/pin_queue_subject_hold.json`。
+- 改前备份：`~/workspace/goals/etsy-zenpixelwalls-30/hidden_files/pin-queue-backup-subjectgate-2026-12-26/`。
+- ⚠️ build_pin_queue.py 重建队列时会按包内容重新生成 batch1/pending，被 hold 的 3 条会复活——重建后必须按 pin_queue_subject_hold.json 重新移出。
+- 待父级亲检（未 hold、未放行）：L28-09（雾沙丘小径）、L31-01（墙面竹影）。
