@@ -57,5 +57,21 @@
 | wave211 | greenery | watchdog | 已结算 | 2026-12-27 结算：双 PASS 1/2（c13 9.15/+0.60 入池），c32 +0.47 差 0.03 只死 margin；赛内入池 +1、holdout 未复测、复测合格水位仍 0/10；CAL #57；头部消耗 18→19；报告 waves/wave-2026-12-26-211.md |
 | wave210-cont | ocean | watchdog | 已结算 | 2026-12-27 结算：新会话接续盲赛阶段零重做——3 评委双轮齐收、validity wave210-panel1 有效（四头全带内、adopt=original、累计 52）、verdict 双 PASS 0/8、报告与 POOL-STATUS/台账回写完毕 |
 
-| wave212 | ocean | watchdog | 在跑 | 2026-12-27 10:11 看门狗断档接续：wave210 已结算、无在跑工厂 agent；同格重抽续行（wave210 §七首选）、CAL #58、闸不动 |
-| wave213 | greenery | watchdog | 在跑 | 2026-12-27 10:11 看门狗断档接续：wave211 已结算；POLISH 续行同配方同配比×32（wave211 §七-2 看门狗裁续行：盲赛侧历波最佳成色、窄漏斗靠抽量磨）、CAL #59、闸不动；c13 holdout 攒至本波入池后合并复测（§七-1） |
+| wave212 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #58；双 PASS 0/5：最佳候选 c19 overall 8.83、margin −0.30 全灭 margin+votes（头部 9.13 高带）；头部消耗 43→44；盲赛评委 spawn 停授、owner 单人成卷（wave181 同型）；报告 waves/wave-2026-12-26-212.md |
+| wave213 | greenery | watchdog | 已结算 | 2026-12-27 结算：双 PASS 2/3（c06 9.11/+0.69、c12 9.15/+0.73 入池），c32 +0.46 差 0.04 只死 margin；赛内入池 +2、holdout 未复测（存货 3 张待合并复测）、复测合格水位仍 0/10；CAL #59；头部消耗 19→20；报告 waves/wave-2026-12-26-213.md |
+
+| wave214 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #60；双 PASS 0/5：最佳候选 c05 overall 8.76、margin −0.12 只死 margin（头部 8.88）；头部消耗 44→45；盲赛三评委独立新会话完成、无单人成卷；报告 waves/wave-2026-12-26-214.md |
+| holdout-greenery-4 | greenery | watchdog | 已结算 | 2026-12-27 结算：双 PASS 0/3（c13 9.03/+0.28 只死 margin；c12 8.81/+0.06、c06 8.78/+0.03 死 margin+votes）；复测合格水位仍 0/10（四轮 holdout 合计 0/26）；头部消耗 holdout 线 15→16；报告 waves/holdout-greenery4-2026-12-27.md |
+
+| wave215 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #61；双 PASS 0/11：最佳候选 c19 overall 8.65、margin −0.24 全灭 margin+votes+ai_gap（头部 8.89）；ai_gap 超限 11/11；头部消耗 45→46；盲赛三评委独立新会话完成、无单人成卷；报告 waves/wave-2026-12-26-215.md |
+
+| holdout-greenery-4-cont | greenery | watchdog | 已结算 | 2026-12-27 接续结算：头部组落盘 refs-2026-12-27-greenery-holdout4 + SOURCES.md（HEAD_MEDIAN 81.25）→ prep → 三评委独立新会话双轮 → settle 双 PASS 0/3；记录板 waves/board-holdout-greenery4.jpg；回写 POOL-STATUS/PLAN/总表毕；报告 waves/holdout-greenery4-2026-12-27.md |
+
+| wave216 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #62；双 PASS 0/4：最佳候选 c02 overall 8.76、margin −0.10 只死 margin（头部 8.86）；ai_gap 超限 1/4 单列续记账；头部消耗 46→47；盲赛三评委独立新会话完成、无单人成卷；报告 waves/wave-2026-12-26-216.md |
+| wave217 | greenery | watchdog | 已结算 | +0（双PASS 0/9）；POLISH 续行×32（雨后×28/单叶×4）；CAL #63；最佳 c14 9.08/+0.25 只死 margin 差0.25（头部 8.83 正常带）；入赛 9（28%）；无新 holdout 存货、复测合格水位仍 0/10；盲赛评委 spawn 停授、owner 单人成卷（wave181/212 同型）；报告 waves/wave-2026-12-26-217.md |
+
+| wave218 | greenery | watchdog | 在跑 | 2026-12-27 10:57 看门狗接续：wave217 已结算（POLISH margin 天花板 +0.25…+0.36 四轮收敛证据）；按 wave217 §七第二选项派配方再迭代波——POLISH 基底冻结、只许新增一个整体成品质感新变量（owner 须从 c14 近失 vs 头部对比中推导并在报告明示）、CAL #64、闸不动；注：wave217 盲赛单人成卷已披露，本波盲赛独立评委硬约束重申（spawn 不可用停盲赛前回报） |
+
+| wave219 | ocean | watchdog | 在跑 | 2026-12-27 11:00 看门狗接续：wave216 已结算（两张只死 margin -0.10/-0.11 历波近失带）；同格重抽续行（wave216 §七首选）、CAL #65、闸不动；ai_gap 单列续记账（本波超限收敛至 1/4）；盲赛独立评委硬约束沿前波 |
+| wave218-cont | greenery | watchdog | 在跑 | 2026-12-27 11:15 看门狗巡检：原 wave218 owner 11:14 被取消（无结算报告），盲赛 r1 三评委齐、swap 部分缺（judge3 swap 未落）；派 cont owner 从盲赛阶段接续、零重生成、零重评已落盘轮次 |
+| wave219-cont | ocean | watchdog | 在跑 | 2026-12-27 11:15 看门狗巡检：原 wave219 owner 11:14 被取消（无结算报告），盲赛 r1 三评委齐、swap 仅 judge1 落盘；派 cont owner 从盲赛阶段接续、零重生成、零重评已落盘轮次 |
