@@ -177,4 +177,10 @@
 | wave279 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #109；双 PASS 0/6：最佳候选 c15 overall 8.84、margin −0.08 只死 margin（头部 8.92、votes 双轮 2/3）；ai_gap 超限 0/6 续记账；头部消耗 89→90；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-279.md |
 | wave280 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #110；双 PASS 0/11：最佳候选 c14 overall 9.02、margin +0.23 只死 margin（头部 8.79、votes 双轮 3/3）；ai_gap 超限 0/11 续记账；头部消耗 90→91；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-280.md |
 | wave281 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #111；双 PASS 0/1：最佳候选 c16 overall 8.77、margin +0.09 只死 margin（头部 8.68、votes 双轮 3/3）；ai_gap 超限 0/1 续记账；头部消耗 91→92；报告 waves/wave-2026-12-26-281.md |
-| wave282 | ocean | watchdog | 在跑 | 2026-12-27 23:11 看门狗接续：wave281 已结算（+0，8/10）、§七首选同格重抽续行、无在跑工厂 agent；FA/FB/FC 全格 ×24 逐字重抽、CAL #112、闸一字不动、ai_gap 单列只记账；盲赛评委独立新会话、无单人成卷；满 10 后 holdout |
+| wave282 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #112；双 PASS 0/14：最佳候选 c05 overall 8.83、margin +0.11 只死 margin（头部 8.72、votes 双轮 2/3）；ai_gap 超限 0/14 续记账；头部消耗 92→93；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-282.md |
+| wave283 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #113；双 PASS 0/5：最佳候选 c17 overall 8.74、margin −0.06 死 margin+votes（头部 8.80、votes 双轮 1/3）；ai_gap 超限 0/5 续记账；头部消耗 93→94；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-283.md |
+| wave284 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #114；双 PASS 0/5：最佳候选 c22 overall 8.60、margin −0.17 死 margin+votes（头部 8.77、votes 双轮 1/3）；ai_gap 超限 5/5 续记账；头部消耗 94→95；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-284.md |
+| wave285 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #115；双 PASS 0/6：最佳候选 c21 overall 8.89、margin +0.10 只死 margin（头部 8.79、votes 双轮 3/3）；ai_gap 超限 0/6 续记账；头部消耗 95→96；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-285.md |
+| wave286 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #116；双 PASS 0/6：最佳候选 c05 overall 8.65、margin −0.01 只死 margin（头部 8.66、votes 双轮 2/3）；ai_gap 超限 1/6 续记账；头部消耗 96→97；盲赛三评委独立新会话、无单人成卷（wave286-cont 续行结算、零重生成零重评预筛）；报告 waves/wave-2026-12-26-286.md |
+| wave286-cont | ocean | watchdog | 已结算 | wave286 盲赛阶段续行结算：三评委独立新会话齐卷、面板有效（改法 A、四头全带内、adopt=original）、verdict 双 PASS 0/6、入池 +0；与 wave286 同步标已结算；报告 waves/wave-2026-12-26-286.md |
+| wave287 | ocean | watchdog | 在跑 | 2026-12-28 00:14 看门狗接续：wave286 已结算（+0，8/10；最佳 c05 margin −0.01 只死 margin）；无在跑工厂 agent；按 wave286 §七首选同格重抽续行、CAL #117、闸不动 |
