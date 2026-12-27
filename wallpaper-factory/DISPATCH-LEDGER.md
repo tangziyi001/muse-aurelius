@@ -191,4 +191,8 @@
 | wave292 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #122；双 PASS 0/11：最佳候选 c14 overall 8.93、margin +0.05 只死 margin（头部 8.88、votes 双轮 3/3）；11 张全数死 margin；ai_gap 超限 0/11 续记账；头部消耗 101→102；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-292.md |
 | wave293 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #123；双 PASS 0/9：最佳候选 c24 overall 8.85、margin −0.18 死 margin+votes（头部 9.03 高带）；ai_gap 超限 0/9 续记账；头部消耗 102→103；报告 waves/wave-2026-12-26-293.md |
 | wave294 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #124；双 PASS 0/9：最佳候选 c06/c08/c16 overall 8.74、margin −0.12（头部 8.86）；头部消耗 103→104；报告 waves/wave-2026-12-26-294.md |
-| wave295 | ocean | watchdog | 在跑 | 2026-12-28 02:11 看门狗接续：wave294 已结算（海洋 8/10、主线 16/20、头部消耗 104）、无在跑工厂 agent → 按 wave294 §七首选断档接续 wave295（同格重抽×24、CAL #125、闸不动、ai_gap 只记账）；海岛/绿植停泊、创新线暂停、其余搁置池均不自动接续 |
+| wave295 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #125；双 PASS 0/1：最佳候选 c24 overall 8.85、margin +0.28 只死 margin（头部 8.57）；预筛 ai 均值 7.76、过闸仅 1；头部消耗 104→105；报告 waves/wave-2026-12-26-295.md |
+| wave296 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #126；双 PASS 0/6：最佳候选 c10 overall 8.64、margin −0.23 死 margin+votes（头部 8.87）；ai_gap 超限 0/6 续记账；头部消耗 105→106；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-296.md |
+| wave297 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #127；双 PASS 0/3：最佳候选 c08 overall 8.66、margin −0.10 只死 margin（头部 8.76、votes 双轮 2/3）；ai_gap 超限 0/3 续记账；头部消耗 106→107；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-297.md |
+| wave298 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #128；双 PASS 0/1：最佳候选 c09 overall 9.04、margin +0.34 只死 margin（头部 8.70、votes 双轮 3/3）；ai_gap 超限 0/1 续记账；头部消耗 107→108；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-298.md |
+| wave299 | ocean | watchdog | 在跑 | 同格重抽×24；CAL #129；依据 wave298 §七首选；看门狗 2026-12-28 03:11 接续 |
