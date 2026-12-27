@@ -257,4 +257,4 @@ Etsy 店铺场景可用：
 - 已从 pin_queue_batch1.json（150→147）与 pin_queue_pending.json（120→117）移出 3 条 C 类：**L27-08**（点状鹿）、**L27-09**（雪原点状狐）、**L30-06**（纯渐变天空+冰面纹理、无焦点主体）。完整记录（含 hold_reason）存 `~/workspace/pinterest-promo/pin_queue_subject_hold.json`。
 - 改前备份：`~/workspace/goals/etsy-zenpixelwalls-30/hidden_files/pin-queue-backup-subjectgate-2026-12-26/`。
 - ⚠️ build_pin_queue.py 重建队列时会按包内容重新生成 batch1/pending，被 hold 的 3 条会复活——重建后必须按 pin_queue_subject_hold.json 重新移出。
-- 待父级亲检（未 hold、未放行）：L28-09（雾沙丘小径）、L31-01（墙面竹影）。
+- 父级亲检已放行（2026-12-27 Aurelius 亲看原图）：L28-09 雾沙丘小径 = B 类（小径为场景主体、缩略可读），L31-01 墙面竹影 = B 类（竹影为可命名主体）；两张均可发 pin（非封面用途），队列照常。
