@@ -211,4 +211,11 @@
 | wave311 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #141；双 PASS 0/9：最佳候选 c02 overall 8.96、margin +0.21 只死 margin（头部 8.75、votes 双轮 3/3）；9 张全数死 margin；ai_gap 超限 0/9 续记账；头部消耗 120→121；评委独立新会话、无单人成卷；原 owner 被取消后 resume 收尾（零重生成、零重评）；报告 waves/wave-2026-12-26-311.md |
 | wave312 | ocean | watchdog | 已结算 | 2026-12-28 05:47 看门狗接续：wave311 已结算（双 PASS 0/9、入池 +0、海洋 8/10），按 wave311 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #142、闸不动）；主线 16/20 缺口 4 |
 | wave312-cont | ocean | zen-content-factory-daily (2026-12-28 06:00) | 已结算 | wave312 续行结算：原 owner（watchdog 05:47 派）被取消、无回报；已亲验生成 24/24 raw 齐（gen-raw-a..f 各 4）、脚本全套在盘、candidates 未组装；续行 owner 先盘点从最远完成点接续、零重生成；CAL #142、闸不动 |
-| wave313 | ocean | watchdog | 在跑 | 2026-12-28 06:11 看门狗接续：wave312 已结算（双 PASS 0/8、入池 +0、海洋 8/10），按 wave312 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #143、闸不动）；主线 16/20 缺口 4 |
+| wave313 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #143；双 PASS 0/13：最佳候选 c06 overall 8.77、margin −0.10 死 margin+votes（头部 8.87）；ai_gap 超限 7/13 续记账；头部消耗 122→123；报告 waves/wave-2026-12-26-313.md |
+| wave314 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #144；双 PASS 0/7：最佳候选 c10 overall 8.53、margin −0.49 死 margin+votes（头部 9.02 高带）；ai_gap 超限 7/7 续记账；头部消耗 123→124；报告 waves/wave-2026-12-26-314.md |
+| wave315 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #145；双 PASS 0/12：最佳候选 c02 overall 8.89、margin +0.15 只死 margin（头部 8.82）；ai_gap 超限 0/12 续记账；头部消耗 124→125；报告 waves/wave-2026-12-26-315.md |
+| wave315-cont | ocean | watchdog | 已结算 | 续行结算完成：零重生成、从派预筛评委起接续至盲赛/verdict/对比板/报告全闭环；双 PASS 0/12、入池 +0、海洋维持 8/10；报告 waves/wave-2026-12-26-315.md |
+| wave316 | ocean | watchdog | 已结算 | 2026-12-28 06:50 看门狗接续：wave315 已结算（双 PASS 0/12、入池 +0、海洋 8/10），按 wave315 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #146、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；满 10 后 holdout |
+| wave317 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #147；双 PASS 0/3：最佳候选 c14 overall 8.83、margin +0.05 只死 margin（头部 8.78、votes 双轮 3/3）；3 张全数只死 margin；ai_gap 超限 0/3 续记账；头部消耗 126→127；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-317.md |
+| wave318 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #148；双 PASS 0/4：最佳候选 c16 overall 8.63、margin −0.03 死 margin（头部 8.66、votes 双轮 2/3）；4 张全数死 margin；ai_gap 超限 3/4 续记账；头部消耗 127→128；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-318.md |
+| wave319 | ocean | watchdog | 在跑 | 2026-12-28 07:15 看门狗接续：wave318 已结算（双 PASS 0/4、入池 +0、海洋 8/10），无在跑 agent，按 wave318 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #149、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；满 10 后 holdout |
