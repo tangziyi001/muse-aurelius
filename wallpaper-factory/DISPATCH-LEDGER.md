@@ -42,5 +42,9 @@
 | wave200 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #46；c16/c23 margin +0.07 并列（头部 8.69 低带）；ai_gap 超限 1/6 续记账 |
 | wave201 | greenery | watchdog | 已结算 | +6 赛内双PASS（c01/c03/c04/c08/c13/c14），holdout未复测、入池≠成包资格；复测合格水位仍0/10；CAL #47；c20 margin +0.37 差0.13 |
 | wave202 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #48；c10 margin −0.18（头部 8.97 高带）；ai_gap 超限 1/13 续记账 |
-| holdout-greenery-2 | greenery | watchdog | 在跑 | 未复测赛内入池满 10（wave194×4+wave201×6）触发 holdout 复测：先抓全新 holdout 头部组、再复测 10 张；绿植生产暂挂本复测结果（具体待裁事项，非模糊挂起） |
-| wave203 | ocean | watchdog | 在跑 | 同格重抽续行（wave202 §七口径）；CAL #49；ai_gap 只记账 |
+| holdout-greenery-2 | greenery | watchdog | 已结算 | holdout 复测第二轮结算：面板有效（积累模式、头部 ai 中位 9.3）、双 PASS 0/10（全死 margin、最近失 c01 +0.28 差 0.22；3 张另死 votes）、复测合格水位仍 0/10、不具备成包资格；头部消耗 holdout 线 13→14；报告 waves/holdout-greenery2-2026-12-27.md |
+| wave203 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #49；c02 margin −0.15 只死 margin（头部 8.96 高带）；ai_gap 超限 1/8 续记账 |
+| wave204 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #50；c06 margin +0.07 只死 margin（头部 8.95 高带、overall 9.02、votes 满票）；ai_gap 超限 1/10 续记账 |
+| wave205 | greenery | watchdog | 已结算 | +0（双PASS 0/17）；改配方波（非对称水滴/叶脉瑕疵/星芒去程式化）；CAL #51；盲赛 ai_gap −0.16…+0.17（holdout 旧批 +0.60…+0.83）；c01 margin +0.44 差 0.06；复测合格水位仍 0/10 |
+| wave206 | ocean | watchdog | 已结算 | 同格重抽续行（wave204 §七口径）；CAL #52；原 owner 被额度停摆取消，由 wave206-cont 续行结算完成：+0，海洋 6/10（唯一入赛 c23 死 margin +0.25） |
+| wave206-cont | ocean | parent | 已结算 | 2026-12-27 用户令恢复：续行 owner 从预筛评委阶段接续、零重生成，全链结算完毕（报告 waves/wave-2026-12-26-206.md） |
