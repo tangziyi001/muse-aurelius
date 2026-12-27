@@ -48,3 +48,14 @@
 | wave205 | greenery | watchdog | 已结算 | +0（双PASS 0/17）；改配方波（非对称水滴/叶脉瑕疵/星芒去程式化）；CAL #51；盲赛 ai_gap −0.16…+0.17（holdout 旧批 +0.60…+0.83）；c01 margin +0.44 差 0.06；复测合格水位仍 0/10 |
 | wave206 | ocean | watchdog | 已结算 | 同格重抽续行（wave204 §七口径）；CAL #52；原 owner 被额度停摆取消，由 wave206-cont 续行结算完成：+0，海洋 6/10（唯一入赛 c23 死 margin +0.25） |
 | wave206-cont | ocean | parent | 已结算 | 2026-12-27 用户令恢复：续行 owner 从预筛评委阶段接续、零重生成，全链结算完毕（报告 waves/wave-2026-12-26-206.md） |
+| wave207 | ocean | watchdog | 已结算 | 2026-12-27 09:26 看门狗断档接续：wave206 已结算、无在跑工厂 agent；同格重抽续行（wave206 §七首选）、CAL #53、ai 整带下移只记账续观察、闸不动 |
+| wave208 | greenery | watchdog | 已结算 | +3 赛内双PASS（c05/c07/c14），holdout未复测、入池≠成包资格；复测合格水位仍0/10；CAL #54；c32 margin +0.38 差0.12；报告 waves/wave-2026-12-26-208.md |
+| tracker-greenery-fix | greenery | parent | 已结算 | 2026-12-27 结算：总表经 build_master_tracker.py 数据源（POOL_GREENERY）补齐绿植 23 行（160→183），与在盘 finals 逐张对齐；holdout 标注 第一轮 FAIL 10（167/169/189）+第二轮 FAIL 10（194/201）+wave208 3 张未复测；测试 13 过、4 个既有失败（reddit/ig_reel/yt/metrics，数据源漂移）与本次无关未动 |
+| holdout-greenery-3 | greenery | parent | 已结算 | 2026-12-27 第三轮复测结算：wave208 三张对全新 holdout3 头部组（HEAD_MEDIAN 118.5）双 PASS 0/3，全死 margin（c07 +0.36/c14 +0.30/c05 +0.25，votes 全 3/3、ai_gap ≈0）；复测合格水位仍 0/10，三轮合计 0/23；报告 waves/holdout-greenery3-2026-12-27.md |
+| wave209 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #55；c02 margin +0.17 只死 margin（头部 8.92、overall 9.09）；入赛 10（42%） |
+| wave210 | ocean | watchdog | 已结算 | +0，6/10；同格重抽×24；CAL #56；双 PASS 0/8：最佳候选 c10 overall 8.75、margin −0.29 全灭 margin+votes（头部 9.04 高带）；头部消耗 42→43；报告 waves/wave-2026-12-26-210.md |
+| wave211 | greenery | watchdog | 已结算 | 2026-12-27 结算：双 PASS 1/2（c13 9.15/+0.60 入池），c32 +0.47 差 0.03 只死 margin；赛内入池 +1、holdout 未复测、复测合格水位仍 0/10；CAL #57；头部消耗 18→19；报告 waves/wave-2026-12-26-211.md |
+| wave210-cont | ocean | watchdog | 已结算 | 2026-12-27 结算：新会话接续盲赛阶段零重做——3 评委双轮齐收、validity wave210-panel1 有效（四头全带内、adopt=original、累计 52）、verdict 双 PASS 0/8、报告与 POOL-STATUS/台账回写完毕 |
+
+| wave212 | ocean | watchdog | 在跑 | 2026-12-27 10:11 看门狗断档接续：wave210 已结算、无在跑工厂 agent；同格重抽续行（wave210 §七首选）、CAL #58、闸不动 |
+| wave213 | greenery | watchdog | 在跑 | 2026-12-27 10:11 看门狗断档接续：wave211 已结算；POLISH 续行同配方同配比×32（wave211 §七-2 看门狗裁续行：盲赛侧历波最佳成色、窄漏斗靠抽量磨）、CAL #59、闸不动；c13 holdout 攒至本波入池后合并复测（§七-1） |
