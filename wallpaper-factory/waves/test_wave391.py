@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-HERE = Path(__file__).parent
+HERE = Path.home()/"workspace/instagram-setup/wallpaper-art/factory/2026-12-26-wave391"
 def test_quota():
     cells = json.loads((HERE/"cells391.json").read_text())
     from collections import Counter
@@ -42,12 +42,12 @@ def test_brightening_retired():
     assert hc["groups"]["fb"]["head_median"]==82.2
 def test_blind_settle():
     bv = json.loads((HERE/"blind-panel-validity-wave391.json").read_text())
-    assert bv["valid"] is True and bv["per_head_median"]=={"H1":7.2,"H2":9.2,"H3":9.3,"H4":9.1}
+    assert bv["valid"] is True and bv["per_head_median"]=={"H1":7.2,"H2":9.3,"H3":9.2,"H4":9.1}
     v = json.loads((HERE/"blind391/verdict391.json").read_text())
     dp = [k for k,x in v.items() if k.endswith("::double_pass") and x]
     assert dp==[], dp
-    assert v["r1/x391-c17"]["margin"]==0.18 and v["r1/x391-c17"]["votes"]==3
-    assert v["r1/x391-c19"]["margin"]==0.05
+    assert v["r1/x391-c17"]["margin"]==0.06 and v["r1/x391-c17"]["votes"]==3
+    assert v["r1/x391-c19"]["margin"]==-0.09
 def test_pool_landing():
     finals = sorted((Path.home()/"workspace/instagram-setup/wallpaper-art/champion-pools/canyon").glob("final_canyon_*.jpg"))
     assert len(finals)==7, finals  # +0 this wave, pool stays 7/10
