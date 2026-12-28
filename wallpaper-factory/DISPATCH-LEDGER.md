@@ -241,5 +241,16 @@
 | wave336 | ocean | watchdog-0911 | 已结算 | 2026-12-28 结算：生成 24→入赛 10→双 PASS 0、入池 +0、海洋维持 9/10（最佳 c16 margin −0.10 死 margin+votes）；CAL #166；下一波 wave337 同格重抽（§七首选） |
 | wave337 | ocean | watchdog-0911 | 已结算 | 2026-12-28 结算：生成 24→入赛 5→双 PASS 0、入池 +0、海洋维持 9/10（最佳 c23 margin +0.03 只死 margin）；CAL #167；下一波 wave338 同格重抽（§七首选） |
 | wave338 | ocean | watchdog-0911 | 已结算 | 2026-12-28 结算：生成 24→入赛 2→双 PASS 0、入池 +0、海洋维持 9/10（最佳 c06 margin −0.08 只死 margin）；CAL #168；下一波 wave339 同格重抽（§七首选） |
-| wave339 | ocean | watchdog-0911 | 在跑 | 2026-12-28 10:10 接续：wave338 已结算（双 PASS 0/2、入池 +0、海洋 9/10），按 wave338 §七首选同格重抽续行（CAL #169、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；只差最后 1 张，满 10 后 holdout |
-| wave339-cont | ocean | watchdog-0911 (本轮接管) | 在跑 | 2026-12-28 10:15 接管：wave339 owner 无回报结束，生成 24 与 precheck、ai/semantic brief 已落盘，但无 ratings、无预筛结算、无报告；本轮只补评委+预筛+盲赛+结算，不重生成 |
+| wave339 | ocean | watchdog-0911 | 已结算 | 2026-12-28 10:10 接续：wave338 已结算（双 PASS 0/2、入池 +0、海洋 9/10），按 wave338 §七首选同格重抽续行（CAL #169、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；只差最后 1 张，满 10 后 holdout；结算：生成 24→入赛 6→双 PASS 0、入池 +0、海洋维持 9/10（最佳 c06 margin −0.10 只死 margin）；CAL #169；下一波 wave340 同格重抽（§七首选） |
+| wave339-cont | ocean | watchdog-0911 (本轮接管) | 已结算 | 2026-12-28 10:15 接管：wave339 owner 无回报结束，生成 24 与 precheck、ai/semantic brief 已落盘，但无 ratings、无预筛结算、无报告；本轮只补评委+预筛+盲赛+结算，不重生成 |
+| wave340 | ocean | watchdog-0911 | 已结算 | 2026-12-28 结算（由 wave340-cont 补完）：生成 24→入赛 7→双 PASS 0、入池 +0、海洋维持 9/10（最佳 c07/c19 margin +0.12 只死 margin）；CAL #170；下一波 wave341 同格重抽（§七首选） |
+| wave340-cont | ocean | watchdog-1026 (本轮) | 已结算 | 2026-12-28 接管完成：只补 judge1（独立新会话）+盲赛 validity/verdict+对比图+报告+台账，零重生成零重跑 judge2/judge3；双 PASS 0、入池 +0、海洋维持 9/10；下一波 wave341 留看门狗 |
+| wave341 | ocean | watchdog-1026 | 已结算 | +0，9/10；同格重抽×24；CAL #171；双 PASS 0/12：最佳候选 c06 overall 9.03、margin +0.11 只死 margin（头部 8.92）；头部消耗 150→151；下一波 wave342 同格重抽（§七首选） |
+| wave342 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #172；双 PASS 0/8：最佳候选 c07 overall 8.87、margin +0.05 只死 margin（头部 8.82）；头部消耗 151→152；下一波 wave343 同格重抽（§七首选） |
+| wave343 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #173；双 PASS 0/9：最佳候选 c23 overall 8.88、margin 0.00 只死 margin（头部 8.88）；头部消耗 152→153；下一波 wave344 同格重抽（§七首选） |
+| wave344 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #174；双 PASS 0/2：最佳候选 c21 overall 8.92、margin +0.16 只死 margin（头部 8.76）；c22 +0.05 同型；头部消耗 153→154；由 wave344-cont 续行结算；下一波 wave345 同格重抽（§七首选）留看门狗派工 |
+
+| wave344-cont | ocean | watchdog-1041 | 已结算 | 2026-12-28 续行结算：零重生成零重评预筛——三评委独立新会话双轮齐收、validity wave344-panel1 有效（四头全带内、adopt=original）、verdict 双 PASS 0/2、入池 +0、海洋 9/10、头部消耗 153→154；报告与 POOL-STATUS/PLAN/台账回写毕；总表无新增行 |
+| wave345 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #175；双 PASS 0/10：最佳候选 c09 overall 8.81、margin −0.16 只死 margin（头部 8.97 高带、votes 2/3）；其余 9 张全叠死 votes；头部消耗 154→155；下一波 wave346 同格重抽（§六首选）留看门狗派工 |
+| wave346 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #176；双 PASS 0/9：最佳候选 c15 overall 8.97、margin +0.16 只死 margin（头部 8.81、votes 2/3）；其余 8 张全死 margin；头部消耗 155→156；下一波 wave347 同格重抽（§六首选）留看门狗派工 |
+| wave347 | ocean | watchdog-1311 (本轮) | 在跑 | 2026-12-28 13:11 接续：wave346 已结算（双 PASS 0/9、入池 +0、海洋 9/10），无在跑 agent、wave347 未派、断档约 104 分钟；按 wave346 §六首选同格重抽×24（CAL #177、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；只差最后 1 张，满 10 后停成包前等 holdout |
