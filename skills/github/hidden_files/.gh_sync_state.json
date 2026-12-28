@@ -290,11 +290,11 @@
   "skills/x-search/bin/x_recent_search.py": "dfd73f677dec15199e828da93a15a3ab84a74dcf2b762e2f1b8cf47c1d1365c5",
   "wallpaper-factory/AESTHETICS-PLAYBOOK.md": "85b15cc04d4bc35becb1c05349615e366d012ef95a14d64052d8a40cd7940f99",
   "wallpaper-factory/BLIND-TEST-PROTOCOL.md": "f50ac291fb4ca74692c99a2b4a89b197b8e97caf348f71fc3dd2cce25d8ac02c",
-  "wallpaper-factory/DISPATCH-LEDGER.md": "80342104da6c6c7422d46d1c8b9c74eddc98b388ded629cbd70ed3ef67faa95d",
+  "wallpaper-factory/DISPATCH-LEDGER.md": "b346fea5a8374c8bf9b5a39cd9c861afac1ff859ef16bde0100de10e11d34ded",
   "wallpaper-factory/FLOWCHART.md": "195b900a71d68264714bbde7f511e9220193a98a707163fdcb725af5ed72cee7",
   "wallpaper-factory/INNOVATION-warm-impossible.md": "3b4acf219aca0c9263673f6098c24a9af20f58a6a5ef95569e2c9d189bf17050",
   "wallpaper-factory/PHRASES.md": "afbd70615538761779bb0d9298bd4149393878bb24cb485f118908bb30c364dc",
-  "wallpaper-factory/PLAN-20-PACKS.md": "9e54240b8490379706ba428ca2b600b7931cc6fec20373d3d69be2fa4a6cbf3d",
+  "wallpaper-factory/PLAN-20-PACKS.md": "7a034f33bcde149d1a38990b708b6385f23034dfd77ee6d4a28ced92c4322be7",
   "wallpaper-factory/README.md": "320a4a3350dea011d51e422db6a11e722db942a85e9051f004d30059aa69b1e9",
   "wallpaper-factory/anchor-reading-collapse-diagnosis-2026-12-26.md": "a305382609265a85a0888a60670a3d4d912b807c9f769cb98964fe86d759b059",
   "wallpaper-factory/batch_dynamic.py": "84ce251fcb436e8cc0885e1bb3a450546d8d34c0d3879d1a22c3f2fb66131d15",
@@ -903,6 +903,9 @@
   "wallpaper-factory/waves/wave-2026-12-26-378.md": "7a1b45a0431eee5dcfde5f0cbf502efbe4bc5eb0d450549088401daf044cc342",
   "wallpaper-factory/waves/wave-2026-12-26-379.md": "cd6d5b72e89ff739511f0292634cf31d2825b7dad4e43f64ea0b7a304c912101",
   "wallpaper-factory/waves/wave-2026-12-26-380.md": "8734cc30a31e46516fbbff53f5ee32d87cd56ea23be64c65e46479f1cdba749f",
+  "wallpaper-factory/waves/wave-2026-12-26-380bc-blind.md": "776b94f0bbd1bc581adbbe80125076668d3f6f12acf12bd54fbc6d73646f94d5",
   "wallpaper-factory/waves/wave-2026-12-26-381.md": "4798e96cef5d80a2881416c82d9e842b381ef9d5ccce0d6483e78b163263914b",
-  "wallpaper-factory/waves/wave-2026-12-26-382.md": "029040d1d09248334534e31d6f2f31b7e21e148436e98074656c8ecb68c8d2e1"
+  "wallpaper-factory/waves/wave-2026-12-26-381wf-blind.md": "38afee9205dda477cbddb5de3997e86f67a95c7a44dbab03da2971e1788801a0",
+  "wallpaper-factory/waves/wave-2026-12-26-382.md": "029040d1d09248334534e31d6f2f31b7e21e148436e98074656c8ecb68c8d2e1",
+  "wallpaper-factory/waves/wave-2026-12-26-383.md": "8e22a044b3b5e7fc4dd8b064d39a96a86ac064e3557f9225c92f925a6f2e9bc7"
 }
