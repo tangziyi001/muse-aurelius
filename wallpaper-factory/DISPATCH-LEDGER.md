@@ -253,4 +253,9 @@
 | wave344-cont | ocean | watchdog-1041 | 已结算 | 2026-12-28 续行结算：零重生成零重评预筛——三评委独立新会话双轮齐收、validity wave344-panel1 有效（四头全带内、adopt=original）、verdict 双 PASS 0/2、入池 +0、海洋 9/10、头部消耗 153→154；报告与 POOL-STATUS/PLAN/台账回写毕；总表无新增行 |
 | wave345 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #175；双 PASS 0/10：最佳候选 c09 overall 8.81、margin −0.16 只死 margin（头部 8.97 高带、votes 2/3）；其余 9 张全叠死 votes；头部消耗 154→155；下一波 wave346 同格重抽（§六首选）留看门狗派工 |
 | wave346 | ocean | watchdog-1041 | 已结算 | +0，9/10；同格重抽×24；CAL #176；双 PASS 0/9：最佳候选 c15 overall 8.97、margin +0.16 只死 margin（头部 8.81、votes 2/3）；其余 8 张全死 margin；头部消耗 155→156；下一波 wave347 同格重抽（§六首选）留看门狗派工 |
-| wave347 | ocean | watchdog-1311 (本轮) | 在跑 | 2026-12-28 13:11 接续：wave346 已结算（双 PASS 0/9、入池 +0、海洋 9/10），无在跑 agent、wave347 未派、断档约 104 分钟；按 wave346 §六首选同格重抽×24（CAL #177、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；只差最后 1 张，满 10 后停成包前等 holdout |
+| wave347 | ocean | watchdog-1311 | 已结算 | +0，9/10；同格重抽×24；CAL #177；双 PASS 0/3：最佳候选 c18/c19 overall 8.82、margin +0.28 只死 margin（头部 8.54 低带、votes 双轮 3/3）；头部消耗 156→157；下一波 wave348 同格重抽（§六首选）留看门狗派工 |
+| wave348 | ocean | watchdog-1311 | 已结算 | +0，9/10；同格重抽×24；CAL #178；双 PASS 0/9：最佳候选 c19 overall 8.93、margin +0.05 只死 margin（头部 8.88、votes 双轮 3/3）；c02 margin 0.00 只死 margin；头部消耗 157→158；下一波 wave349 同格重抽（§六首选）留看门狗派工 |
+| wave349 | ocean | watchdog-1326 | 已结算 | +0，9/10；同格重抽×24；CAL #179；双 PASS 0/1：最佳候选 c22 overall 8.84、margin +0.33 只死 margin（头部 8.51、votes 双轮 3/3、ai_gap 0.47）；预筛 ai 过闸仅 1/24（天花板 8.65、均值 7.83）；头部消耗 158→159；下一波 wave350 同格重抽（§六首选）留看门狗派工 |
+| wave350 | ocean | watchdog-1341 | 已结算 | +0，9/10；同格重抽×24；CAL #180；双 PASS 0/3：最佳候选 c14 overall 8.76、margin −0.10 死 margin+votes（头部 8.86、votes 双轮 1/3）；预筛 ai 过闸 3/24（天花板 8.60、均值 7.97）；头部消耗 159→160；下一波 wave351 同格重抽（报告 §六首选）留看门狗派工 |
+| wave351 | ocean | watchdog-1356 | 已结算 | +0，9/10；同格重抽×24；CAL #181；双 PASS 0/11：最佳候选 c21 overall 8.80、margin +0.06 只死 margin（头部 8.74、votes 双轮 2/3）；预筛 ai 过闸 11/24（天花板 8.85、均值 8.24）；头部消耗 160→161；下一波 wave352 同格重抽（报告 §六首选）留看门狗派工 |
+| wave352 | ocean | watchdog-1411 | 已派工 | 同格重抽×24；CAL #182；依据 wave351 §六首选；海洋池 9/10 缺 1 |
