@@ -225,4 +225,13 @@
 | wave322 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #152；双 PASS 0/11：最佳候选 c06 overall 8.89、margin +0.04 只死 margin（头部 8.85）；头部消耗 131→132；报告 waves/wave-2026-12-26-322.md |
 | wave323 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #153；双 PASS 0/9：最佳候选 c19 overall 8.86、margin −0.08 只死 margin（头部 8.94、votes 双轮 2/3）；ai_gap 超限 0/9 续记账；头部消耗 132→133；评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-323.md |
 | wave324 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #154；双 PASS 0/3：最佳候选 c23 overall 8.92、margin +0.20 只死 margin（头部 8.72、votes 双轮 3/3）；ai_gap 超限 0/3 续记账；头部消耗 133→134；盲赛三评委独立新会话、无单人成卷；报告 waves/wave-2026-12-26-324.md |
-| wave325 | ocean | watchdog | 在跑 | 2026-12-28 08:10 看门狗接续：wave324 已结算（双 PASS 0/3、入池 +0、海洋 8/10），按 wave324 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #155、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；满 10 后 holdout |
+| wave325 | ocean | watchdog | 已结算 | +0，8/10；同格重抽×24；CAL #155；双 PASS 0/8：最佳候选 c21 overall 8.98、margin +0.12 只死 margin（头部 8.86、votes 双轮 3/3）；ai_gap 超限 1/8 续记账；头部消耗 134→135；报告 waves/wave-2026-12-26-325.md |
+| wave325-cont | ocean | watchdog-0811 | 已结算 | 续行完成：零重生成零重评预筛，补派三位独立盲赛评委，validity 先于 verdict 落盘，双 PASS 0/8、入池 +0、海洋 8/10；报告 waves/wave-2026-12-26-325.md |
+| wave326 | ocean | watchdog-0811 | 已结算 | +0，8/10；同格重抽×24；CAL #156；双 PASS 0/2：最佳候选 c23 overall 9.01、margin +0.17 只死 margin（头部 8.84、votes 双轮 3/3）；ai_gap 超限 1/2 续记账；头部消耗 135→136；报告 waves/wave-2026-12-26-326.md |
+| wave327 | ocean | watchdog-0811 | 已结算 | +0，8/10；同格重抽×24；CAL #157；双 PASS 0/12：最佳候选 c17 overall 8.95、margin +0.18 只死 margin（头部 8.77、votes 双轮 2/3）；ai_gap 超限 0/12 续记账；头部消耗 136→137；报告 waves/wave-2026-12-26-327.md |
+| wave328 | ocean | watchdog-0811 | 已结算 | +0，8/10；同格重抽×24；CAL #158；双 PASS 0/4：最佳候选 c22 overall 8.65、margin −0.18 死 margin+votes（头部 8.83、votes 双轮 1/3）；ai_gap 超限 4/4 续记账；头部消耗 137→138；报告 waves/wave-2026-12-26-328.md |
+| wave329 | ocean | watchdog-0811 | 已结算 | +0，8/10；同格重抽×24；CAL #159；双 PASS 0/12：最佳候选 c10 overall 8.78、margin +0.12 只死 margin（头部 8.66、votes 双轮 3/3）；ai_gap 超限 8/12 续记账；头部消耗 138→139；报告 waves/wave-2026-12-26-329.md |
+| wave330 | ocean | watchdog-0811 | 已结算 | +1，9/10；同格重抽×24；CAL #160；双 PASS 1/1：c14 overall 9.03、margin +0.54 入池（头部 8.49、votes 双轮 3/3、ai_gap 0.13）；预筛 ai 过闸仅 1/24（天花板 8.50、均值 7.92）；头部消耗 139→140；总表 +1 行（w330-c14）；报告 waves/wave-2026-12-26-330.md |
+| wave331 | ocean | watchdog-0811 | 已结算 | +0，9/10；同格重抽×24；CAL #161；双 PASS 0/4：最佳 c22 overall 8.80、margin −0.12 只死 margin（头部 8.92、votes 双轮 2/3、ai_gap 0.63）；预筛 ai 过闸 4/24（天花板 8.60、均值 8.06）；头部消耗 140→141；报告 waves/wave-2026-12-26-331.md |
+| wave332 | ocean | watchdog-0811 | 已结算 | +0，9/10；同格重抽×24；CAL #162；双 PASS 0/8：最佳 c02 overall 8.85、margin +0.21 只死 margin（头部 8.64、votes 双轮 3/3、ai_gap 0.60）；预筛 ai 过闸 8/24（天花板 8.65、均值 8.31）；头部消耗 141→142；报告 waves/wave-2026-12-26-332.md |
+| wave333 | ocean | watchdog-0811 | 在跑 | 2026-12-28 09:15 看门狗接续：wave332 已结算（双 PASS 0/8、入池 +0、海洋 9/10），按 wave332 §七首选同格重抽续行（FA/FB/FC 全格 ×24、CAL #163、闸不动、ai_gap 单列只记账）；主线 16/20 缺口 4；只差最后 1 张，满 10 后 holdout |
