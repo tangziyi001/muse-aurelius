@@ -345,6 +345,28 @@ PACKS = {
             "#forestwallpaper #mistyforest #naturewallpaper #lockscreen"
         ),
     },
+    "L39": {
+        "listing_id": 4650721798,
+        "board": "Zen Landscape Wallpapers",
+        "directory": "l39-canyon-champions",
+        "file_prefix": "canyon_L39_phone-lockscreen_1170x2532_",
+        "pack_title": "Canyon Wallpapers | Natural Arch Lockscreen Pack",
+        "designs": [
+            "Beholding At Ease", "All Things Mind Only",
+            "Seeing Aggregates Empty", "Look At It Thus",
+            "No Wisdom No Attainment", "Far From Delusions",
+            "Original Face", "Beyond Words", "All Returns To One",
+            "Seeing One's Nature",
+        ],
+        "description": (
+            "A sunlit natural stone arch spanning a desert river with "
+            "clean sky for the clock. This design is from the 10-piece "
+            "Canyon digital wallpaper pack, with matching lock-screen "
+            "and clean home-screen versions in 4K. Instant download "
+            "on Etsy. #canyonwallpaper #desertwallpaper "
+            "#naturewallpaper #lockscreen"
+        ),
+    },
     "S1": {
         "listing_id": 4648074033,
         "board": "Zen Surreal Wallpapers",
@@ -402,6 +424,7 @@ CTA_PACK_NAMES = {
     "L36": "Crimson Maple",
     "L37": "Pink Lotus",
     "L38": "Mist Forest",
+    "L39": "Canyon Light",
     "S1": "Surreal Dreams",
 }
 
@@ -463,6 +486,8 @@ PACK_HASHTAGS = {
             "#phonewallpaper", "#lockscreen", "#zenwallpaper"],
     "L38": ["#forest", "#mistyforest", "#foggyforest", "#phonewallpaper",
             "#lockscreen", "#naturewallpaper"],
+    "L39": ["#canyon", "#canyonwallpaper", "#desertwallpaper",
+            "#phonewallpaper", "#lockscreen", "#naturewallpaper"],
     "S1": ["#surrealwallpaper", "#dreamywallpaper", "#surrealart",
            "#phonewallpaper", "#lockscreen", "#fantasywallpaper"],
 }
