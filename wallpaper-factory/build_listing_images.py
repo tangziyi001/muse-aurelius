@@ -73,6 +73,10 @@ PACKS = {
         listing=4648652644, cover=1, mockup=3,
         others=[2, 4, 5, 6, 7, 8, 9],
         title="Mist Forest", sub="ten quiet forests"),
+    "l39-canyon-champions": dict(
+        listing=4650721798, cover=1, mockup=5,
+        others=[2, 6, 3, 4, 8, 9, 7],
+        title="Canyon Light", sub="ten quiet canyons"),
     "s1-surreal-innovation": dict(
         listing=4648074033, cover=2, mockup=3,
         others=[1, 4, 5, 7, 8, 9, 10],
