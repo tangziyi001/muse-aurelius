@@ -787,11 +787,19 @@ def _clean_title(text):
 
 
 def collect_pack_items(art_root, urls):
+    # Every pin image carries the small 03 Z signature (2026-12-30 user
+    # directive: all platforms except Etsy). Queue items point at the
+    # signed copy under pinterest-promo/pin-signed/; the file is
+    # generated here when the raw source exists (placeholder roots in
+    # tests skip generation). See sign_pin_images.py.
+    import sign_pin_images
     items = []
     for key, cfg in PACKS.items():
         root = os.path.join(art_root, cfg["directory"])
         for idx, design in enumerate(cfg["designs"], start=1):
-            image_path = os.path.join(root, f"{cfg['file_prefix']}{idx:02d}.jpg")
+            raw_path = os.path.join(root, f"{cfg['file_prefix']}{idx:02d}.jpg")
+            sign_pin_images.ensure_pin_signed(raw_path)
+            image_path = sign_pin_images.pin_signed_path(raw_path)
             # Core search term is "iPhone Wallpaper" (not "Phone Wallpaper"):
             # 2026-12-25 Pinterest learning scan found `iphone wallpaper` is
             # the cleanest-intent head term and head pins carry it verbatim,
