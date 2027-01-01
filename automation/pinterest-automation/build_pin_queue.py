@@ -563,6 +563,44 @@ def description_hashtag_count(description):
     return count
 
 
+# Save call-to-action (four-part description template, formalized by the
+# 2026-12-28 evening Pinterest learning session: scene sentence + Save
+# call + full-pack CTA + hashtag tail). Two independent head-pin samples
+# carry an explicit Save sentence: Sky Aesthetics' "Save to your aesthetic
+# wallpaper board." (2026-12-26) and the koi AI pin's "Save this for daily
+# calm and tranquility." (pin 1093741459794088177, 2026-12-28). The exact
+# wording below is the one applied to the pending queue on 2026-12-30;
+# batch1 copies and fresh skeletons missed it until 2027-01-01.
+SAVE_CTA_SENTENCE = "Save this pin for later!"
+_CTA_MARKER = "👉 Tap to explore the full"
+
+
+def insert_save_cta(description):
+    """Insert the Save call-to-action into a finished description.
+
+    The Save sentence goes immediately before the full-pack CTA (the
+    position it occupies in every pending-queue description). Idempotent:
+    a description that already carries a Save sentence is returned
+    unchanged. Raises ValueError when there is no full-pack CTA to anchor
+    to, or when the result would exceed the 500-char pin limit, so a
+    migration fails loudly instead of corrupting the queue.
+    """
+    description = (description or "").rstrip()
+    if "Save" in description:
+        return description
+    marker = " " + _CTA_MARKER
+    if marker not in description:
+        raise ValueError(
+            "Description has no full-pack CTA to anchor the Save "
+            f"sentence: {description[:80]!r}")
+    result = description.replace(
+        marker, f" {SAVE_CTA_SENTENCE}" + marker, 1)
+    if len(result) > 500:
+        raise ValueError(
+            f"Description would exceed 500 chars: {len(result)}")
+    return result
+
+
 def append_hashtag_tail(description, pack_key, design_name=None):
     """Append the hashtag tail to a finished description (idempotent).
 
@@ -620,8 +658,9 @@ def build_fresh_description(pack_key, cfg, idx, url):
 
     Part 1 (scene sentence) is the TODO marker — it must be replaced by a
     handwritten per-image sentence before posting. Part 2 is the rotating
-    use sentence; part 3 is the full-pack CTA carrying the item's real
-    listing URL (never synthesized).
+    use sentence; then the Save call-to-action (four-part template,
+    2026-12-28); then the full-pack CTA carrying the item's real listing
+    URL (never synthesized).
     """
     cta_name = CTA_PACK_NAMES.get(pack_key)
     if cta_name is None:
@@ -632,6 +671,7 @@ def build_fresh_description(pack_key, cfg, idx, url):
     design_name = designs[idx - 1] if 0 < idx <= len(designs) else None
     description = (
         f"{SCENE_TODO_MARKER} 🍃 {use_sentence} "
+        f"{SAVE_CTA_SENTENCE} "
         f"👉 Tap to explore the full {cta_name} wallpaper pack on Etsy: {url}"
     )
     # Third form: hashtag tail AFTER the full-pack CTA.
